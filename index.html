@@ -44,7 +44,10 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .mn svg{width:22px;height:22px}
 
 /* entry steps */
-.ent{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding-bottom:24px}
+.ent{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding-bottom:24px;overflow:hidden}
+html.c1 .rgl{display:none}html.c1 .rgc{margin-bottom:10px}html.c1 .rgc button{height:40px;font-size:17px}html.c1 .ent{padding-bottom:14px}html.c1 .ent .sub{margin-top:4px}
+html.c2{--ent:72px;--kh:54px}html.c2 .ent .lab{margin-bottom:4px}
+html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}html.c3 .tab b{font-size:17px}html.c3 .tab{gap:8px}html.c3 .base{padding-top:8px}
 .ent .lab{margin-bottom:8px;display:flex;gap:10px}
 .ent .lab b{color:var(--ink);font-weight:600}
 .ent>*{flex-shrink:0}.ent .n{font-size:var(--ent);font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap;overflow:hidden}
@@ -207,9 +210,12 @@ function kb(){
 function parseVal(){if(S.ph==='kb_pct'){if(!KV)return null;return (KN?-1:1)*parseInt(KV,10)/100}if(!KV||KV==='.')return null;const v=parseFloat(KV);return isNaN(v)?null:v}
 function valid(){if(!KV){if(S.ph==='kb_pct')return true;if(S.ph==='kb_play')return S.pb!=null;return S.nb!=null}const v=parseVal();if(v==null)return false;if(S.ph==='kb_pct')return Math.abs(v)<=R().r+1e-9;return v>=40&&v<=250}
 function fit(){document.querySelectorAll('.fit').forEach(el=>{const mx=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(el.dataset.max==='res'?'--res':'--ent'));let s=mx;el.style.fontSize=s+'px';while(el.scrollWidth>el.clientWidth+1&&s>72){s-=4;el.style.fontSize=s+'px'}})}
+function squeeze(){const H=document.documentElement;H.classList.remove('c1','c2','c3');const e=document.querySelector('.ent');if(!e)return;
+  const need=()=>{let h=0;for(const c of e.children)h+=c.getBoundingClientRect().height+parseFloat(getComputedStyle(c).marginTop)+parseFloat(getComputedStyle(c).marginBottom);return h+parseFloat(getComputedStyle(e).paddingBottom)>e.clientHeight+1};
+  for(const c of ['c1','c2','c3']){if(!need())break;H.classList.add(c);fit()}}
 function render(){
   if(S.ph==='go'&&(S.pb==null||S.nb==null))S.ph=S.pb==null?'kb_play':'kb_next';
-  $('app').innerHTML=head()+(S.ph==='go'?go():kb());fit();
+  $('app').innerHTML=head()+(S.ph==='go'?go():kb());fit();squeeze();
   $('dimv').style.opacity=S.dim;document.documentElement.lang=S.lang==='pt'?'pt-BR':'en';save();
 }
 function flash(){$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),150)}
@@ -264,7 +270,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if($('mu').classList.contains('on')){if(e.key==='Escape')menu(false);return}if(S.ph==='go')return;
   if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='.'||e.key===',')key('.');else if(e.key==='Backspace')key('del');else if(e.key==='-')key('±');else if(e.key==='Enter')commit()});
-addEventListener('resize',fit);
+addEventListener('resize',()=>{fit();squeeze()});
 let WL=null;const wake=async()=>{try{if('wakeLock' in navigator)WL=await navigator.wakeLock.request('screen')}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});wake();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
