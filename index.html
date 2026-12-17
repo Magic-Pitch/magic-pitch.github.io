@@ -182,7 +182,7 @@ html.lt .fslot{background:#cfcfcb;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 html.lt .fk{background:linear-gradient(90deg,#fafaf7,#dcdcd8);box-shadow:0 2px 5px rgba(0,0,0,.25),inset 0 1px 0 #fff}
 .fk b{display:block;width:3px;height:100%;background:#ff453a;box-shadow:0 0 6px 1px rgba(255,69,58,.8)}
 .fd.out .fk b{animation:bl 1s steps(2,start) infinite}
-</style>
+.bl0{display:inline-block;width:0;height:0;vertical-align:baseline}</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -231,7 +231,7 @@ const pctHTML=x=>{const s=sg(x),i=s.indexOf('.');return s.slice(0,i+2)+'<span cl
 
 function head(){
   const st={kb_play:1,kb_pct:2,kb_next:3,go:4}[S.ph],L=[t('t1'),t('t2'),t('t3')],V=[S.pb!=null?f(S.pb,1):'—',S.pb!=null?sg(S.pp):'—',S.nb!=null?f(S.nb,1):'—'];
-  return '<div class="hd"><div class="tabs">'+[1,2,3].map(n=>'<button class="tab '+(st===4?'all':n<st?'dn':n===st?'on':'')+'" data-step="'+n+'"'+(n===1||S.pb!=null?'':' disabled')+(n===st?' aria-current="step"':'')+'><i></i><span>'+L[n-1]+'</span><b class="num">'+V[n-1]+'</b></button>').join('')+'</div><button class="mn" data-a="menu" aria-label="Settings">'+DOTS+'<span class="mnt"><span>Magic</span><b>Pitch</b></span></button></div>';
+  return '<div class="hd"><div class="tabs">'+[1,2,3].map(n=>'<button class="tab '+(st===4?'all':n<st?'dn':n===st?'on':'')+'" data-step="'+n+'"'+(n===1||S.pb!=null?'':' disabled')+(n===st?' aria-current="step"':'')+'><i></i><span>'+L[n-1]+'</span><b class="num">'+V[n-1]+'</b></button>').join('')+'</div><button class="mn" data-a="menu" aria-label="Settings">'+DOTS+'<span class="mnt"><span>Magic</span><b>Pitch<i class="bl0"></i></b></span></button></div>';
 }
 function base(pri,sec){return '<div class="base"><div class="slot">'+(sec||'')+'</div>'+pri+'</div>'}
 
@@ -320,7 +320,7 @@ function squeeze(){const H=document.documentElement;H.classList.remove('c1','c2'
   const need=()=>{let h=0;for(const c of e.children)h+=c.getBoundingClientRect().height+parseFloat(getComputedStyle(c).marginTop)+parseFloat(getComputedStyle(c).marginBottom);return h+parseFloat(getComputedStyle(e).paddingBottom)>e.clientHeight+1};
   let l=0;for(const c of ['c1','c2','c3']){if(!need())break;H.classList.add(c);fit();l++}
   if(SQ.h!==innerHeight){SQ.h=innerHeight;SQ.l=0}if(l<SQ.l){for(let i=l;i<SQ.l;i++)H.classList.add('c'+(i+1));fit()}SQ.l=Math.max(SQ.l,l)}
-function mpw(){const m=document.querySelector('.mnt');if(!m)return;const sv=m.parentNode.querySelector('svg.logo');if(!sv)return;const T=sv.getBoundingClientRect().width*74.2/79;const sp=[...m.querySelectorAll('span,b')];sp.forEach(e=>{e.style.fontSize='';const w=e.getBoundingClientRect().width;if(w&&T)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*T/w).toFixed(2)+'px'})}
+function mpw(){const m=document.querySelector('.mnt');if(!m)return;const sv=m.parentNode.querySelector('svg.logo');if(!sv)return;const T=sv.getBoundingClientRect().width*74.2/79;const sp=[...m.querySelectorAll('span,b')];sp.forEach(e=>{e.style.fontSize='';const w=e.getBoundingClientRect().width;if(w&&T)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*T/w).toFixed(2)+'px'});const mn=m.parentNode,tb=document.querySelector('.tab'),mk=m.querySelector('.bl0');if(!tb||!mk)return;mn.style.transform='';const sr=sv.getBoundingClientRect(),top=sr.top+sr.height*(1/56),bot=mk.getBoundingClientRect().top,tr=tb.getBoundingClientRect(),k=(tr.bottom-tr.top)/(bot-top),mr=mn.getBoundingClientRect(),oy=mr.top;mn.style.transformOrigin='50% '+(top-oy)+'px';mn.style.transform='translateY('+(tr.top-top)+'px) scale('+k.toFixed(4)+')'}
 if(document.fonts)document.fonts.ready.then(()=>{try{mpw()}catch(e){}});
 let SQ={h:0,l:0},HX={b:null,m:1};
 function render(){
