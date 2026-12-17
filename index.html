@@ -314,7 +314,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset.a,k=b.dataset.k;
   if(k!=null){key(k);return}
-  if(b.dataset.rg!=null){S.rg=+b.dataset.rg;S.pp=snap(S.pp,R());menu(true,MP);render();return}
+  if(b.dataset.rg!=null){S.rg=+b.dataset.rg;S.pp=snap(S.pp,R());if($('mu').classList.contains('on'))menu(true,MP);render();return}
   if(b.dataset.th){S.th=b.dataset.th;menu(true,MP);render();return}
   if(b.dataset.dim!=null){S.dim=+b.dataset.dim;menu(true,MP);render();return}
   if(b.dataset.lang){S.lang=b.dataset.lang;menu(true,MP);render();return}
