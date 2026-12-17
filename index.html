@@ -230,7 +230,7 @@ function calcA(nb){let c=calc(nb);c.auto=-1;if(!c.fits){for(let j=S.rg+1;j<RNG.l
 const pctHTML=x=>{const s=sg(x),i=s.indexOf('.');return s.slice(0,i+2)+'<span class="dim2">'+s.slice(i+2)+'</span><small>%</small>'};
 
 function head(){
-  const st={kb_play:1,kb_pct:2,kb_next:3,go:4}[S.ph],L=[t('t1'),t('t2'),t('t3')],V=[S.pb!=null?f(S.pb,1).replace(/\.0$/,''):'—',S.pb!=null?sg(S.pp):'—',S.nb!=null?f(S.nb,1).replace(/\.0$/,''):'—'];
+  const st={kb_play:1,kb_pct:2,kb_next:3,go:4}[S.ph],L=[t('t1'),t('t2'),t('t3')],V=[S.pb!=null?f(S.pb,1):'—',S.pb!=null?sg(S.pp):'—',S.nb!=null?f(S.nb,1):'—'];
   return '<div class="hd"><div class="tabs">'+[1,2,3].map(n=>'<button class="tab '+(st===4?'all':n<st?'dn':n===st?'on':'')+'" data-step="'+n+'"'+(n===1||S.pb!=null?'':' disabled')+(n===st?' aria-current="step"':'')+'><i></i><span>'+L[n-1]+'</span><b class="num">'+V[n-1]+'</b></button>').join('')+'</div><button class="mn" data-a="menu" aria-label="Settings">'+DOTS+'<span class="mnt"><span>Magic</span><b>Pitch</b></span></button></div>';
 }
 function base(pri,sec){return '<div class="base"><div class="slot">'+(sec||'')+'</div>'+pri+'</div>'}
