@@ -47,7 +47,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* entry steps */
 .ent{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding-bottom:24px;overflow:hidden}
-html.c1 .rgl{display:none}html.c1 .rgc{margin-bottom:10px}html.c1 .rgc button{height:40px;font-size:17px}html.c1 .ent{padding-bottom:14px}html.c1 .ent .sub{margin-top:4px}
+html.c1 .rgl{display:none}html.c1 .rgc{margin-bottom:10px}html.c1 .rgc button,html.c1 .fitbox{height:40px;font-size:17px}html.c1 .fitbox{margin-bottom:10px}html.c1 .ent{padding-bottom:14px}html.c1 .ent .sub{margin-top:4px}
 html.c2{--ent:72px;--kh:54px}html.c2 .ent .lab{margin-bottom:4px}
 html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}html.c3 .tab b{font-size:17px}html.c3 .tab{gap:8px}html.c3 .base{padding-top:8px}
 .ent .lab{margin-bottom:8px;display:flex;gap:10px}
@@ -55,8 +55,8 @@ html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}h
 .ent>*{flex-shrink:0}.ctr{text-align:center;justify-content:center}.chiprow{display:flow-root}.ghostrow{visibility:hidden;pointer-events:none}.ent .lab.ctr{display:block}.nrow{display:flex;align-items:flex-end;gap:12px}.nrow .n{flex:1;min-width:0}.nrow .side{flex:none;text-align:right;font-size:15px;color:var(--mu);padding-bottom:10px;line-height:1.3}.nrow .side .lab{display:block}.ent .n{font-size:var(--ent);font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap;overflow:hidden}
 .ent .n.ph{opacity:.4}
 .ent .n small{font-size:.38em;margin-left:4px;opacity:.55;letter-spacing:0}
-.rgc{margin-bottom:32px}.rgc button{height:52px;font-size:20px}
-@media (max-height:740px){:root{--kh:52px}.rgl{display:none!important}.rgc{margin-bottom:8px}.rgc button{height:36px;font-size:16px}.ent .lab{margin-bottom:4px}.ent{padding-bottom:12px}.ent .sub{margin-top:4px}.base{padding-top:8px}}
+.rgc,.fitbox{margin-bottom:32px}.fitbox{box-sizing:border-box;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:600;color:var(--ink);border:1px solid var(--ln);border-radius:var(--r);background:var(--key)}.fitbox i{display:none;font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--mu);font-weight:500;margin-right:4px}html.c1 .fitbox i{display:inline}.fitbox span{color:var(--mu);font-weight:400}.fitbox em{font-style:normal;font-size:13px;letter-spacing:.08em;color:var(--mu);font-weight:500}.fitbox.in{border-color:color-mix(in srgb,var(--red) 45%,var(--ln))}.fitbox.out{color:var(--mu);text-decoration:line-through}.rgc button{height:52px;font-size:20px}
+@media (max-height:740px){:root{--kh:52px}.rgl{display:none!important}.rgc{margin-bottom:8px}.rgc button,.fitbox{height:36px;font-size:16px}.fitbox i{display:inline!important}.fitbox{margin-bottom:8px}.ent .lab{margin-bottom:4px}.ent{padding-bottom:12px}.ent .sub{margin-top:4px}.base{padding-top:8px}}
 .ent .sub{font-size:17px;color:var(--mu);margin-top:8px;min-height:22px}
 .ks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
 .ks button{height:var(--kh);border-radius:var(--r);background:var(--key);font-size:28px;font-weight:600}
@@ -175,13 +175,13 @@ const $=id=>document.getElementById(id);
 const RNG=[{r:6,s:.02,n:'±6'},{r:10,s:.05,n:'±10'},{r:16,s:.05,n:'±16'},{r:100,s:.5,n:'Wide'}];
 const T={
 en:{t1:'BPM',t2:'Pitch',t3:'Next',l1:'Playing original BPM track',l2:'Pitch',l3:'Next original BPM track',kept:'Kept',ok:'OK',back:'Back',undo:'Undo',edit:'Edit',mixed:'Mixed',
- range:'Range',recent:'Recent',next:'Next',cdj:'CDJ',rest:'Nudge the jog once, then let go.',restT:'LOCKED',drift:'Nudge every ~',min:'min',sec:'s',driftT:'ALMOST',
+ range:'Range',recent:'Recent',fits:'Fits',next:'Next',cdj:'CDJ',rest:'Nudge the jog once, then let go.',restT:'LOCKED',drift:'Nudge every ~',min:'min',sec:'s',driftT:'ALMOST',
  oor:'Out of range',beyond:'Beyond ',needs:' · needs ',x2:'×2 → ',half:'½ → ',use:'Use ',chk:'Check the BPM, or try another range in the menu.',
  dim:'Dim',theme:'Theme',dark:'Dark',light:'Light',off:'Off',low:'Low',high:'High',lang:'Language',how:'How to use',newt:'New track playing',reset:'Start over',cred:'Credits',close:'Close',
  h:['Type the BPM of the track playing (from rekordbox) and tap OK.','Type its pitch as the CDJ shows it, digits only: 2-5-8 is +2.58%. ± changes the sign. OK.','Type the BPM of the next track. OK.','Press TEMPO on the CDJ until the range shown, then bring the fader to the big %. The red needle is the exact step; anywhere in the white zone works.','Mixed? Tap Mixed. The next track becomes the one playing: confirm its pitch and type the next BPM.','Tap the tabs at the top to go back to any step.'],
  credT:'Mix by feel. Match by math.',by:'Created by'},
 pt:{t1:'BPM',t2:'Pitch',t3:'Próxima',l1:'BPM original da música tocando',l2:'Pitch',l3:'BPM original da próxima',kept:'Mantido',ok:'OK',back:'Voltar',undo:'Desfazer',edit:'Editar',mixed:'Mixei',
- range:'Faixa',recent:'Recentes',next:'Próxima',cdj:'CDJ',rest:'Um toque no jog e solte.',restT:'TRAVADO',drift:'Toque a cada ~',min:'min',sec:'s',driftT:'QUASE',
+ range:'Faixa',recent:'Recentes',fits:'Cabe em',next:'Próxima',cdj:'CDJ',rest:'Um toque no jog e solte.',restT:'TRAVADO',drift:'Toque a cada ~',min:'min',sec:'s',driftT:'QUASE',
  oor:'Fora da faixa',beyond:'Além de ',needs:' · precisa de ',x2:'×2 → ',half:'½ → ',use:'Usar ',chk:'Confira o BPM ou escolha outra faixa no menu.',
  dim:'Escurecer',theme:'Tema',dark:'Escuro',light:'Claro',off:'Não',low:'Pouco',high:'Muito',lang:'Idioma',how:'Como usar',newt:'Nova música tocando',reset:'Recomeçar',cred:'Créditos',close:'Fechar',
  h:['Digite o BPM da música tocando (do rekordbox) e toque em OK.','Digite o pitch como o CDJ mostra, só os dígitos: 2-5-8 é +2.58%. ± troca o sinal. OK.','Digite o BPM da próxima música. OK.','Aperte TEMPO no CDJ até a faixa indicada e leve o fader até a % grande. A agulha vermelha é o passo exato; qualquer ponto da zona branca serve.','Mixou? Toque em Mixei. A próxima vira a que está tocando: confirme o pitch dela e digite o próximo BPM.','Toque nas abas do topo para voltar a qualquer passo.'],
@@ -266,10 +266,14 @@ function kb(){
   const shown=KV?(isP?sg(v):KV):cur;
   const keys=['1','2','3','4','5','6','7','8','9',isP?'±':'.','0','del'];
   const secB=isP&&UNDO?'<button class="sec" data-a="back">↺ '+t('undo')+'</button>':'';
-  const chips='<div class="lab rgl" style="margin-bottom:8px">'+t('range')+'</div><div class="seg rgc">'+RNG.map((o,i)=>'<button data-rg="'+i+'" aria-pressed="'+(i===S.rg)+'"'+(isP?'':' tabindex="-1"')+'>'+o.n+'</button>').join('')+'</div>';
+  const chips='<div class="lab rgl" style="margin-bottom:8px">'+t('range')+'</div><div class="seg rgc">'+RNG.map((o,i)=>'<button data-rg="'+i+'" aria-pressed="'+(i===S.rg)+'"'+'>'+o.n+'</button>').join('')+'</div>';
   const rec=[...(S.rec||[]),120,124,126,128].filter((x,i,a)=>a.findIndex(y=>Math.abs(y-x)<1e-9)===i).slice(0,4);
+  let fitRow='';
+  if(S.ph==='kb_next'){const r=R().r,ok=S.pb!=null;let lo='—',hi='—';if(ok){const tg=S.pb*(1+snap(S.pp||0,R())/100);lo=f(tg/(1+r/100),1);hi=r<100?f(tg/(1-r/100),1):'∞'}
+    const nv=parseVal();const inR=ok&&nv!=null?(Math.abs((S.pb*(1+snap(S.pp||0,R())/100)/nv-1)*100)<=r+1e-9):null;
+    fitRow='<div class="lab rgl" style="margin-bottom:8px">'+t('fits')+' '+R().n+'</div><div class="fitbox num'+(inR===false?' out':inR?' in':'')+'"><i>'+R().n+'</i>'+lo+' <span>–</span> '+hi+' <em>BPM</em></div>'}
   const recRow='<div class="lab rgl" style="margin-bottom:8px">'+t('recent')+'</div><div class="seg rgc">'+rec.map(v=>{const sv=f(v,2).replace(/\.00$/,'');return '<button data-bpm="'+sv+'" aria-pressed="'+(KV===sv)+'">'+sv+'</button>'}).join('')+'</div>';
-  return '<div class="ent">'+'<div class="chiprow">'+(isP?chips:recRow)+'</div>'+
+  return '<div class="ent">'+'<div class="chiprow">'+(S.ph==='kb_next'?fitRow:chips)+'</div>'+
     '<div class="lab ctr">'+(isP?(kept?t('kept'):'&nbsp;'):t(lk))+'</div>'+
     '<div class="n num fit ctr'+(KV||kept?'':' ph')+'" data-max="ent">'+shown+(isP?'<small>%</small>':'')+'</div>'+
     '<div class="sub num ctr">'+(isP&&sub?sub:'&nbsp;')+'</div></div>'+
@@ -281,7 +285,9 @@ function valid(){if(!KV){if(S.ph==='kb_pct')return true;if(S.ph==='kb_play')retu
 function fit(){document.querySelectorAll('.fit').forEach(el=>{const mx=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(el.dataset.max==='res'?'--res':'--ent'));let s=mx;el.style.fontSize=s+'px';while(el.scrollWidth>el.clientWidth+1&&s>(el.dataset.max==='ent'?52:72)){s-=4;el.style.fontSize=s+'px'}})}
 function squeeze(){const H=document.documentElement;H.classList.remove('c1','c2','c3');const e=document.querySelector('.ent');if(!e)return;
   const need=()=>{let h=0;for(const c of e.children)h+=c.getBoundingClientRect().height+parseFloat(getComputedStyle(c).marginTop)+parseFloat(getComputedStyle(c).marginBottom);return h+parseFloat(getComputedStyle(e).paddingBottom)>e.clientHeight+1};
-  for(const c of ['c1','c2','c3']){if(!need())break;H.classList.add(c);fit()}}
+  let l=0;for(const c of ['c1','c2','c3']){if(!need())break;H.classList.add(c);fit();l++}
+  if(SQ.h!==innerHeight){SQ.h=innerHeight;SQ.l=0}if(l<SQ.l){for(let i=l;i<SQ.l;i++)H.classList.add('c'+(i+1));fit()}SQ.l=Math.max(SQ.l,l)}
+let SQ={h:0,l:0};
 function render(){
   if(S.ph==='go'&&(S.pb==null||S.nb==null))S.ph=S.pb==null?'kb_play':'kb_next';
   $('app').innerHTML=head()+(S.ph==='go'?go():kb());fit();squeeze();
