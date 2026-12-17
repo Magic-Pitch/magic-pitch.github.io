@@ -210,7 +210,7 @@ const pctHTML=x=>{const s=sg(x),i=s.indexOf('.');return s.slice(0,i+2)+'<span cl
 
 function head(){
   const st={kb_play:1,kb_pct:2,kb_next:3,go:4}[S.ph],L=[t('t1'),t('t2'),t('t3')],V=[S.pb!=null?f(S.pb,2).replace(/\.00$/,''):'—',S.pb!=null?sg(S.pp):'—',S.nb!=null?f(S.nb,2).replace(/\.00$/,''):'—'];
-  return '<div class="hd"><div class="tabs">'+[1,2,3].map(n=>'<button class="tab '+(st===4?'all':n<st?'dn':n===st?'on':'')+'" data-step="'+n+'"'+(n===1||S.pb!=null?'':' disabled')+(n===st?' aria-current="step"':'')+'><i></i><span>'+L[n-1]+'</span><b class="num">'+V[n-1]+'</b></button>').join('')+'</div><button class="mn" data-a="menu" aria-label="Settings">'+DOTS+'<span class="mnt">Magic<b>Pitch</b></span></button></div>';
+  return '<div class="hd"><div class="tabs">'+[1,2,3].map(n=>'<button class="tab '+(st===4?'all':n<st?'dn':n===st?'on':'')+'" data-step="'+n+'"'+(n===1||S.pb!=null?'':' disabled')+(n===st?' aria-current="step"':'')+'><i></i><span>'+L[n-1]+'</span><b class="num">'+V[n-1]+'</b></button>').join('')+'</div><button class="mn" data-a="menu" aria-label="Settings">'+DOTS+'<span class="mnt"><span>Magic</span><b>Pitch</b></span></button></div>';
 }
 function base(pri,sec){return '<div class="base"><div class="slot">'+(sec||'')+'</div>'+pri+'</div>'}
 
@@ -289,7 +289,7 @@ function squeeze(){const H=document.documentElement;H.classList.remove('c1','c2'
   const need=()=>{let h=0;for(const c of e.children)h+=c.getBoundingClientRect().height+parseFloat(getComputedStyle(c).marginTop)+parseFloat(getComputedStyle(c).marginBottom);return h+parseFloat(getComputedStyle(e).paddingBottom)>e.clientHeight+1};
   let l=0;for(const c of ['c1','c2','c3']){if(!need())break;H.classList.add(c);fit();l++}
   if(SQ.h!==innerHeight){SQ.h=innerHeight;SQ.l=0}if(l<SQ.l){for(let i=l;i<SQ.l;i++)H.classList.add('c'+(i+1));fit()}SQ.l=Math.max(SQ.l,l)}
-function mpw(){const m=document.querySelector('.mnt');if(!m)return;const bb=m.querySelector('b');bb.style.fontSize='';const r=document.createRange();r.selectNodeContents(m.firstChild);const w1=r.getBoundingClientRect().width,w2=bb.getBoundingClientRect().width;if(w1&&w2)bb.style.fontSize=(parseFloat(getComputedStyle(bb).fontSize)*w1/w2).toFixed(2)+'px'}
+function mpw(){const m=document.querySelector('.mnt');if(!m)return;const sv=m.parentNode.querySelector('svg.logo');if(!sv)return;const T=sv.getBoundingClientRect().width*74.2/79;const sp=[...m.querySelectorAll('span,b')];sp.forEach(e=>{e.style.fontSize='';const w=e.getBoundingClientRect().width;if(w&&T)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*T/w).toFixed(2)+'px'})}
 if(document.fonts)document.fonts.ready.then(()=>{try{mpw()}catch(e){}});
 let SQ={h:0,l:0},HX={b:null,m:1};
 function render(){
