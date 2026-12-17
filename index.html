@@ -311,7 +311,7 @@ function kb(){
     '<div class="mid"><div class="n num fit ctr'+(KV||kept?'':' ph')+'" data-max="ent"><span class="nv">'+shown+(isP?'<small>%</small>':'')+'</span></div>'+
     '<div class="sub num ctr">'+(isP?((kept?'<span class="subl">'+t('kept')+'</span> · ':'')+(sub||'&nbsp;')):'<span class="subl">'+t(lk)+'</span>')+'</div></div></div>'+
     '<div class="ks">'+keys.map(k=>'<button class="num" data-k="'+k+'"'+(k==='del'?' aria-label="Delete">'+DEL:'>'+k)+'</button>').join('')+'</div>'+
-    base('<button class="pri" data-a="ok"'+(valid()?'':' disabled')+'>'+t('ok')+'</button>',secB);
+    base('<button class="pri" data-a="ok"'+(valid()?'':' disabled')+'>'+(S.ph==='kb_next'?'Magic':t('ok'))+'</button>',secB);
 }
 function parseVal(){if(S.ph==='kb_pct'){if(!KV)return null;return (KN?-1:1)*parseInt(KV,10)/100}if(!KV||KV==='.')return null;const v=parseFloat(KV);return isNaN(v)?null:v}
 function valid(){if(!KV){if(S.ph==='kb_pct')return true;if(S.ph==='kb_play')return S.pb!=null;return S.nb!=null}const v=parseVal();if(v==null)return false;if(S.ph==='kb_pct')return Math.abs(v)<=R().r+1e-9;return v>=40&&v<=250}
