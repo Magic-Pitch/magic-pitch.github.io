@@ -165,13 +165,25 @@ html:not(.lt) .tab.on i{background:#ff5a4f;box-shadow:0 0 6px 2px rgba(255,69,58
 .res .chiprow .stbox{box-sizing:border-box;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:var(--r);background:var(--key);font-size:20px;font-weight:700;letter-spacing:.04em}
 .stbox .ld{width:12px;height:12px;border-radius:50%;flex:none;background:#ff5a4f;box-shadow:0 0 6px 2px rgba(255,69,58,.9),0 0 18px 5px rgba(255,69,58,.4)}
 .stbox.dim .ld{opacity:.45}.stbox b{text-transform:uppercase;font-weight:700}.stbox.warn{color:var(--red)}.stbox.warn .ld{animation:bl 1s steps(2,start) infinite}
-.stbox em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mu);text-transform:uppercase;white-space:nowrap}
+.stbox em{margin-left:auto;padding-left:10px;overflow:hidden;text-overflow:ellipsis;min-width:0;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mu);text-transform:uppercase;white-space:nowrap}
 html.c1 .res .chiprow .stbox{height:44px;font-size:17px}@media (max-height:740px){.res .chiprow .stbox{height:44px;font-size:17px}}
 .rpan{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
 .rt{border-radius:var(--r);background:var(--key);height:calc(var(--kh)*2 + 8px);box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .rt .v{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1}.rt .v small{font-size:.4em;color:var(--mu);margin-left:4px;letter-spacing:0;font-weight:600}
 .rt.dl{grid-column:1/3;padding:0;justify-content:center;position:relative}.rt.dl .led,.rt.dl .dial{margin:0}
 .n .dim2{opacity:.8}
+.fdp{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.fdp .rt.dl{grid-column:1;grid-row:1/3;height:auto}
+.fd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.fs{position:relative;width:110px;height:calc(100% - 40px)}
+.ft{position:absolute;left:62px;width:10px;height:1px;background:var(--tk);margin-top:-.5px}.ft.mj{width:18px;background:var(--mu)}
+.fl{position:absolute;left:86px;transform:translateY(-50%);font-size:12px;color:var(--mu);font-weight:600}
+.fslot{position:absolute;left:24px;top:-4px;bottom:-4px;width:8px;border-radius:4px;background:#0a0a0a;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+html.lt .fslot{background:#cfcfcb;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.fk{position:absolute;left:4px;width:48px;height:30px;margin-top:-15px;border-radius:4px;background:linear-gradient(#3a3a38,#262625);box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
+html.lt .fk{background:linear-gradient(#fafaf7,#dcdcd8);box-shadow:0 2px 5px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+.fk b{display:block;width:100%;height:3px;background:#ff453a;box-shadow:0 0 6px 1px rgba(255,69,58,.8)}
+.fd.out .fk b{animation:bl 1s steps(2,start) infinite}
+.ftag{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -250,14 +262,21 @@ function dial(center,r,zone,limit){
   if(zone!=null)h+='<i class="zn" style="left:'+X(zone-s)+'%;width:'+(X(zone+s)-X(zone-s))+'%"></i>';
   return '<div class="dial" aria-hidden="true">'+h+'<i class="nd"></i><i class="tri"></i></div>';
 }
+function fader(v,r,out){
+  const R=r.r,cl=Math.max(-R,Math.min(R,v)),pos=(cl+R)/(2*R)*100;
+  const n=R<=6?12:R<=10?10:R<=16?16:20,step=2*R/n;let tk='';
+  for(let i=0;i<=n;i++){const y=i/n*100,val=-R+i*step,mj=i===0||i===n||i*2===n;tk+='<i class="ft'+(mj?' mj':'')+'" style="top:'+y+'%"></i>';
+    if(mj)tk+='<span class="fl num" style="top:'+y+'%">'+(Math.abs(val)<1e-9?'0':(val>0?'+':'−')+Math.round(Math.abs(val)))+'</span>'}
+  return '<div class="fd'+(out?' out':'')+'"><div class="fs">'+tk+'<div class="fslot"></div><div class="fk" style="top:'+pos+'%"><b></b></div></div></div>';
+}
 function go(){
   const c=calcA(S.nb),r=c.r,ledOK=S.th!=='light';
   const pct=x=>{const sgn=x>1e-9?'+':x<-1e-9?'−':'±';const a=Math.abs(x).toFixed(2);return '<span class="nv">'+sgn+a.slice(0,-1)+'<span class="dim2">'+a.slice(-1)+'</span><small>%</small></span>'};
-  const D=(cv,z,lim)=>ledOK?ledDial(cv,r,z,lim):dial(cv,r,z,lim);
+  const D=(cv,z,lim)=>fader(cv,r,lim!=null);
   const tile=(l,v,u)=>'<div class="rt"><div class="lab">'+l+'</div><div class="v num">'+v+(u?'<small>'+u+'</small>':'')+'</div></div>';
   const page=(stb,num,grey,dl,cdj,btn)=>'<div class="ent res"><div class="chiprow"><div class="lab rgl" style="margin-bottom:8px">'+t('range')+' '+r.n+(c.auto>=0?' · <b style="color:var(--red)">'+t('auto')+'</b>':'')+'</div>'+stb+'</div>'+
     '<div class="mid"><div class="n num fit ctr" data-max="ent"'+(grey?' style="color:var(--mu)"':'')+'>'+num+'</div><div class="sub num ctr"><span class="subl">'+t('npitch')+'</span></div></div></div>'+
-    '<div class="rpan"><div class="rt dl">'+dl+'</div>'+tile(t('next'),f(S.nb,1),'BPM')+tile(t('cdj'),cdj,'BPM')+'</div>'+base(btn,'');
+    '<div class="rpan fdp"><div class="rt dl">'+dl+'</div>'+tile(t('next'),f(S.nb,1),'BPM')+tile(t('cdj'),cdj,'BPM')+'</div>'+base(btn,'');
   if(!c.fits){
     let act='',lab='';
     for(const m of [2,.5]){const p2=(c.tg/(S.nb*m)-1)*100;if(Math.abs(p2)<=r.r){act='m'+m;lab=(m===2?t('x2'):t('half'))+f(S.nb*m,1);break}}
@@ -268,7 +287,7 @@ function go(){
   }
   const mins=c.msm>0?25/c.msm:99,ok=mins>=4;
   const setR=c.auto>=0?'<em style="color:var(--red)">'+t('setdeck')+r.n+'</em>':'';
-  const stb=ok?'<div class="stbox"><i class="ld"></i><b>'+t('restT')+'</b>'+setR+'</div>':'<div class="stbox dim"><i class="ld"></i><b>'+t('driftT')+'</b><em'+(c.auto>=0?' style="color:var(--red)">'+t('setdeck')+r.n+' · ':'>')+t('drift')+(mins>=1?f(mins,0)+' '+t('min'):Math.round(mins*60)+' '+t('sec'))+'</em></div>';
+  const stb=ok?'<div class="stbox"><i class="ld"></i><b>'+t('restT')+'</b>'+setR+'</div>':'<div class="stbox dim"><i class="ld"></i><b>'+t('driftT')+'</b><em'+(c.auto>=0?' style="color:var(--red)">'+t('setdeck')+r.n+' · ~':'>'+t('drift'))+(mins>=1?f(mins,0)+' '+t('min'):Math.round(mins*60)+' '+t('sec'))+'</em></div>';
   return page(stb,pct(c.v),false,D(c.v,c.v),f(Math.round(c.b*10)/10,1),'<button class="pri" data-a="mix">'+t('mixed')+'</button>');
 }
 function kb(){
