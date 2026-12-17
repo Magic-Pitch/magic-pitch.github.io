@@ -98,6 +98,28 @@ html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}h
 .state{font-size:28px;font-weight:600;letter-spacing:.02em;margin-top:auto;padding-top:16px}
 .state.warn{color:var(--red)}
 .state small{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--mu);margin-top:4px;text-transform:uppercase}
+
+/* LED panel (dark theme) */
+html:not(.lt){--bg:#111110}
+html:not(.lt) body{background-color:#111110;background-image:radial-gradient(rgba(255,255,255,.028) .6px,transparent .9px);background-size:3px 3px}
+.led{position:relative;height:96px;flex:none;margin:28px -20px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.led i{position:absolute;top:34px;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#2c2c2a}
+.led i.mj{width:8px;height:8px;margin:-4px 0 0 -4px;background:#3c3c39}
+.led i.z{width:10px;height:10px;margin:-5px 0 0 -5px;background:#ff453a;opacity:.45;box-shadow:0 0 8px 1px rgba(255,69,58,.5)}
+.led i.on{width:16px;height:16px;margin:-8px 0 0 -8px;background:#ff5a4f;box-shadow:0 0 6px 2px rgba(255,69,58,.9),0 0 22px 6px rgba(255,69,58,.45)}
+.led i.on::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#ffd2cc}
+.led i.on.bl{animation:bl 1s steps(2,start) infinite}
+@keyframes bl{to{visibility:hidden}}
+.led .lb{position:absolute;top:60px;font-size:13px;color:var(--mu);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.led .tri{position:absolute;left:50%;top:6px;margin-left:-6px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--ink)}
+.state .ld{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:12px;vertical-align:3px;background:var(--ink)}
+html:not(.lt) .state .ld{background:#fffdf5;box-shadow:0 0 6px 1px rgba(255,253,240,.8),0 0 16px 4px rgba(255,253,240,.25)}
+html:not(.lt) .state.dim .ld{opacity:.45}
+.state.warn .ld{background:var(--red)}
+html:not(.lt) .state.warn .ld{background:#ff5a4f;box-shadow:0 0 6px 2px rgba(255,69,58,.9),0 0 18px 5px rgba(255,69,58,.4)}
+html:not(.lt) .tab i{height:12px;width:12px;border-radius:50%;background:#2c2c2a}
+html:not(.lt) .tab.dn i,html:not(.lt) .tab.all i{background:#6b6b68}
+html:not(.lt) .tab.on i{background:#fffdf5;box-shadow:0 0 6px 1px rgba(255,253,240,.8),0 0 14px 3px rgba(255,253,240,.25)}
 /* loupe */
 .lp{width:88px;flex:none;position:relative}
 .lp .tr{position:absolute;right:20px;top:24px;bottom:24px;width:2px;background:var(--ln)}
@@ -191,7 +213,20 @@ function base(pri,sec){return '<div class="base"><div class="slot">'+(sec||'')+'
 
 function ghostNum(x,intD,dec){const a=Math.abs(x).toFixed(dec),[ip,dp]=a.split('.');const pad=Math.max(0,intD-ip.length);return '<span class="gh">'+'0'.repeat(pad)+'</span>'+ip+(dp!=null?'.'+dp:'')}
 function ghostPct(x){const sgn=x>1e-9?'+':x<-1e-9?'−':'±';const a=Math.abs(x).toFixed(2),[ip,dp]=a.split('.');const pad=Math.max(0,2-ip.length);return sgn+'<span class="gh">'+'0'.repeat(pad)+'</span>'+ip+'.'+dp[0]+'<span class="dim2">'+dp[1]+'</span><small>%</small>'}
+function ledDial(center,r,zone,limit){
+  const s=r.s,W=s<=.02?.3:s<=.05?.75:7.5,maj=s<=.02?.1:s<=.05?.5:5,X=v=>50+(v-center)/W*50;
+  let h='';const k0=Math.ceil((center-W)/s-1e-9),k1=Math.floor((center+W)/s+1e-9);
+  for(let k=k0;k<=k1;k++){const v=+(k*s).toFixed(2);if(Math.abs(v)>r.r+1e-9)continue;const isM=Math.abs(v/maj-Math.round(v/maj))<1e-6;
+    let c=isM?'mj':'';
+    if(limit!=null&&Math.abs(v-limit)<1e-9)c='on bl';
+    else if(zone!=null&&Math.abs(v-zone)<1e-9)c='on';
+    else if(zone!=null&&Math.abs(Math.abs(v-zone)-s)<1e-9)c='z';
+    h+='<i class="'+c+'" style="left:'+X(v)+'%"></i>';
+    if(isM)h+='<span class="lb" style="left:'+X(v)+'%">'+(v>1e-9?'+':v<-1e-9?'−':'')+Math.abs(v).toFixed(maj<1?1:0)+'</span>'}
+  return '<div class="led" aria-hidden="true">'+h+'<span class="tri"></span></div>';
+}
 function dial(center,r,zone,limit){
+  if(S.th!=='light')return ledDial(center,r,zone,limit);
   const s=r.s,W=s<=.02?.5:s<=.05?1.25:12.5,maj=s<=.02?.1:s<=.05?.5:5,X=v=>50+(v-center)/W*50;
   let h='';const k0=Math.ceil((center-W)/s-1e-9),k1=Math.floor((center+W)/s+1e-9);
   for(let k=k0;k<=k1;k++){const v=+(k*s).toFixed(2);if(Math.abs(v)>r.r+1e-9)continue;const isM=Math.abs(v/maj-Math.round(v/maj))<1e-6;
@@ -210,11 +245,11 @@ function go(){
     const lim=c.p>0?r.r:-r.r;
     return '<div class="rs2"><div class="lab">'+t('range')+' '+r.n+'</div><div class="big num fit" data-max="res" style="color:var(--mu)">'+ghostPct(c.p)+'</div>'+dial(lim,r,null,lim)+
       '<div class="rrow"><div><div class="lab">'+t('next')+'</div><div class="v num">'+ghostNum(S.nb,3,2)+'<small>BPM</small></div></div></div>'+
-      '<div class="state warn">'+t('oor')+'<small>'+t('beyond')+r.n+(act?'':' · '+t('chk'))+'</small></div></div>'+
+      '<div class="state warn"><i class="ld"></i>'+t('oor')+'<small>'+t('beyond')+r.n+(act?'':' · '+t('chk'))+'</small></div></div>'+
       base(act?'<button class="pri num" data-a="fix" data-v="'+act+'">'+lab+'</button>':'<button class="pri" data-step="3">'+t('l3')+'</button>','');
   }
   const mins=c.msm>0?25/c.msm:99,ok=mins>=4;
-  const st=ok?'<div class="state">'+t('restT')+'</div>':'<div class="state">'+t('driftT')+'<small>'+t('drift')+(mins>=1?f(mins,0)+' '+t('min'):Math.round(mins*60)+' '+t('sec'))+'</small></div>';
+  const st=ok?'<div class="state"><i class="ld"></i>'+t('restT')+'</div>':'<div class="state dim"><i class="ld"></i>'+t('driftT')+'<small>'+t('drift')+(mins>=1?f(mins,0)+' '+t('min'):Math.round(mins*60)+' '+t('sec'))+'</small></div>';
   return '<div class="rs2"><div class="lab">'+t('range')+' '+r.n+'</div><div class="big num fit" data-max="res" aria-label="'+sg(c.v)+'%">'+ghostPct(c.v)+'</div>'+dial(c.v,r,c.v)+
     '<div class="rrow"><div><div class="lab">'+t('next')+'</div><div class="v num">'+ghostNum(S.nb,3,2)+'<small>BPM</small></div></div><div class="c"><div class="lab">'+t('cdj')+'</div><div class="v num">'+f(Math.round(c.b*10)/10,1)+'</div></div></div>'+st+'</div>'+
     base('<button class="pri" data-a="mix">'+t('mixed')+'</button>','');
