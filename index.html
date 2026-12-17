@@ -19,23 +19,24 @@
 /* VOICE: booth instrument — calm, exact, one order at a time
    IDEA: the CDJ pitch fader seen through a loupe
    COLOUR/TYPE: black, warm white, one red only on the needle; Inter Tight 500/600 */
-:root{--bg:#0A0A0A;--sf:#161616;--key:#1E1E1E;--ln:#2A2A2A;--ink:#F2F2F0;--mu:#9A9A97;--red:#FF453A;--r:12px;
-  --kh:64px;--ent:96px;--res:120px;--val:52px;color-scheme:dark}
+:root{--bg:#0A0A0A;--sf:#161616;--key:#1C1C1C;--ln:#2A2A2A;--ink:#F0EFEA;--mu:#9A9A97;--tk:#3A3A38;--red:#FF453A;--r:4px;--fl:#fff;
+  --kh:64px;--ent:96px;--res:120px;--val:64px;color-scheme:dark}
 @media (max-height:740px){:root{--kh:56px;--ent:72px;--res:96px;--val:36px}.hd{height:80px}.tabs{height:68px}.tab{gap:8px}.tab b{font-size:17px}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html.lt{--bg:#E6E6E3;--sf:#D9D9D5;--key:#F4F4F1;--ln:#C8C8C4;--ink:#0B0B0B;--mu:#6A6A67;--tk:#A9A9A5;--red:#E5322D;--fl:#000;color-scheme:light}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 17px/1.3 "Inter Tight",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;overflow:hidden;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 .lab{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
-.dim2{opacity:.55}
+.dim2{opacity:.8}.gh{opacity:.22}
 .app{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 20px calc(env(safe-area-inset-bottom) + 16px)}
 
 /* header */
 .hd{display:flex;align-items:flex-start;gap:8px;height:96px;flex:none;padding-top:8px}
 .tabs{flex:1;display:flex;gap:8px;height:80px}
 .tab{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;text-align:left;padding-top:4px;border-radius:var(--r)}.tab b{font-size:22px;font-weight:600;letter-spacing:-.02em;color:#5c5c5a;line-height:1}.tab.dn b,.tab.all b,.tab.on b{color:var(--ink)}
-.tab i{display:block;height:10px;border-radius:5px;background:var(--ln)}
+.tab i{display:block;height:8px;border-radius:0;background:var(--ln)}
 .tab span{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5c5c5a}
 .tab.dn i{background:var(--mu)}.tab.dn span{color:var(--mu)}
 .tab.on i,.tab.all i{background:var(--ink)}.tab.on span,.tab.all span{color:var(--ink)}
@@ -65,7 +66,7 @@ html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}h
 .base{flex:none;display:flex;flex-direction:column;padding-top:16px}
 .slot{height:44px;margin-bottom:8px;display:flex;justify-content:center}
 .sec{height:44px;padding:0 20px;font-size:17px;font-weight:600;color:var(--mu);border-radius:var(--r)}
-.pri{height:64px;border-radius:var(--r);background:var(--ink);color:var(--bg);font-size:20px;font-weight:600;width:100%}
+.pri{height:64px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:20px;font-weight:600;width:100%}
 .pri[disabled]{opacity:.2}
 
 /* result */
@@ -80,6 +81,23 @@ html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}h
 .msg{margin-top:auto;font-size:17px;color:var(--mu)}
 .msg b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
 
+.rs2{flex:1;display:flex;flex-direction:column;min-height:0;padding-top:12px}
+.rs2 .big{margin-top:6px}
+.dial{position:relative;height:104px;flex:none;margin:28px -20px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.dial .tk{position:absolute;top:18px;width:1px;background:var(--tk)}
+.dial .tk.mj{background:var(--mu)}
+.dial .lb{position:absolute;top:74px;font-size:13px;color:var(--mu);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.dial .zn{position:absolute;top:18px;height:46px;background:var(--ink);opacity:.1}
+.dial .nd{position:absolute;left:50%;top:6px;width:3px;height:66px;margin-left:-1.5px;background:var(--red);box-shadow:0 0 0 1px var(--bg)}
+.dial .tri{position:absolute;left:50%;top:0;margin-left:-6px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--ink)}
+.dial .end{position:absolute;top:18px;height:46px;background:repeating-linear-gradient(135deg,var(--ln) 0 2px,transparent 2px 7px)}
+.rrow{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.rrow .v{font-size:var(--val);font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:6px}
+.rrow .v small{font-size:.36em;opacity:.55;margin-left:4px;letter-spacing:0}
+.rrow .c{display:flex;align-items:baseline;gap:12px}.rrow .c .v{font-size:28px;color:var(--mu);margin:0}
+.state{font-size:28px;font-weight:600;letter-spacing:.02em;margin-top:auto;padding-top:16px}
+.state.warn{color:var(--red)}
+.state small{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--mu);margin-top:4px;text-transform:uppercase}
 /* loupe */
 .lp{width:88px;flex:none;position:relative}
 .lp .tr{position:absolute;right:20px;top:24px;bottom:24px;width:2px;background:var(--ln)}
@@ -95,7 +113,7 @@ html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}h
 .oor .t{font-size:28px;font-weight:600;letter-spacing:-.02em}
 .oor .d{font-size:17px;color:var(--mu)}
 
-.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:30;transition:opacity .15s}
+.flash{position:fixed;inset:0;background:var(--fl);opacity:0;pointer-events:none;z-index:30;transition:opacity .15s}
 .flash.on{opacity:.06}
 .dimv{position:fixed;inset:0;background:#000;pointer-events:none;z-index:25}
 
@@ -132,15 +150,15 @@ const $=id=>document.getElementById(id);
 const RNG=[{r:6,s:.02,n:'±6'},{r:10,s:.05,n:'±10'},{r:16,s:.05,n:'±16'},{r:100,s:.5,n:'Wide'}];
 const T={
 en:{t1:'BPM',t2:'Pitch',t3:'Next',l1:'Playing BPM',l2:'Pitch',l3:'Next BPM',kept:'Kept',ok:'OK',back:'Back',undo:'Undo',edit:'Edit',mixed:'Mixed',
- range:'Range',next:'Next',cdj:'CDJ',rest:'Nudge the jog once, then let go.',restT:'Locked',drift:'1 light nudge every ~',min:'min',sec:'s',driftT:'Almost locked',
+ range:'Range',next:'Next',cdj:'CDJ',rest:'Nudge the jog once, then let go.',restT:'LOCKED',drift:'Nudge every ~',min:'min',sec:'s',driftT:'ALMOST',
  oor:'Out of range',beyond:'Beyond ',needs:' · needs ',x2:'×2 → ',half:'½ → ',use:'Use ',chk:'Check the BPM, or try another range in the menu.',
- dim:'Dim',off:'Off',low:'Low',high:'High',lang:'Language',how:'How to use',newt:'New track playing',reset:'Start over',cred:'Credits',close:'Close',
+ dim:'Dim',theme:'Theme',dark:'Dark',light:'Light',off:'Off',low:'Low',high:'High',lang:'Language',how:'How to use',newt:'New track playing',reset:'Start over',cred:'Credits',close:'Close',
  h:['Type the BPM of the track playing (from rekordbox) and tap OK.','Type its pitch as the CDJ shows it, digits only: 2-5-8 is +2.58%. ± changes the sign. OK.','Type the BPM of the next track. OK.','Press TEMPO on the CDJ until the range shown, then bring the fader to the big %. The red needle is the exact step; anywhere in the white zone works.','Mixed? Tap Mixed. The next track becomes the one playing: confirm its pitch and type the next BPM.','Tap the tabs at the top to go back to any step.'],
  credT:'Mix by feel. Match by math.',by:'Created by'},
 pt:{t1:'BPM',t2:'Pitch',t3:'Próxima',l1:'BPM tocando',l2:'Pitch',l3:'BPM da próxima',kept:'Mantido',ok:'OK',back:'Voltar',undo:'Desfazer',edit:'Editar',mixed:'Mixei',
- range:'Faixa',next:'Próxima',cdj:'CDJ',rest:'Um toque no jog e solte.',restT:'Travado',drift:'1 toque leve a cada ~',min:'min',sec:'s',driftT:'Quase travado',
+ range:'Faixa',next:'Próxima',cdj:'CDJ',rest:'Um toque no jog e solte.',restT:'TRAVADO',drift:'Toque a cada ~',min:'min',sec:'s',driftT:'QUASE',
  oor:'Fora da faixa',beyond:'Além de ',needs:' · precisa de ',x2:'×2 → ',half:'½ → ',use:'Usar ',chk:'Confira o BPM ou escolha outra faixa no menu.',
- dim:'Escurecer',off:'Não',low:'Pouco',high:'Muito',lang:'Idioma',how:'Como usar',newt:'Nova música tocando',reset:'Recomeçar',cred:'Créditos',close:'Fechar',
+ dim:'Escurecer',theme:'Tema',dark:'Escuro',light:'Claro',off:'Não',low:'Pouco',high:'Muito',lang:'Idioma',how:'Como usar',newt:'Nova música tocando',reset:'Recomeçar',cred:'Créditos',close:'Fechar',
  h:['Digite o BPM da música tocando (do rekordbox) e toque em OK.','Digite o pitch como o CDJ mostra, só os dígitos: 2-5-8 é +2.58%. ± troca o sinal. OK.','Digite o BPM da próxima música. OK.','Aperte TEMPO no CDJ até a faixa indicada e leve o fader até a % grande. A agulha vermelha é o passo exato; qualquer ponto da zona branca serve.','Mixou? Toque em Mixei. A próxima vira a que está tocando: confirme o pitch dela e digite o próximo BPM.','Toque nas abas do topo para voltar a qualquer passo.'],
  credT:'Mix by feel. Match by math.',by:'Criado por'}};
 let S={pb:null,pp:0,rg:0,nb:null,lang:'en',dim:0,ph:'kb_play'};
@@ -155,7 +173,7 @@ const snap=(v,r)=>+(Math.max(-r.r,Math.min(r.r,Math.round(v/r.s)*r.s))).toFixed(
 let KN=false,KV='',UNDO=null,PREV=null,MP='main';
 const DEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5" stroke-linecap="round"/></svg>';
 const DOTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
-const LOGO=c=>'<svg viewBox="10 20 80 62" aria-hidden="true"><rect x="55.4" y="24" width="3.2" height="54" rx="1.6" fill="'+c+'"/>'+[18,31,44,57,70,83].map(x=>[40,62].map(y=>'<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="'+(x===57?c:'#F2F2F0')+'"/>').join('')).join('')+'</svg>';
+const LOGO=c=>'<svg viewBox="10 20 80 62" aria-hidden="true"><rect x="55.4" y="24" width="3.2" height="54" rx="1.6" fill="'+c+'"/>'+[18,31,44,57,70,83].map(x=>[40,62].map(y=>'<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="'+(x===57?c:'currentColor')+'"/>').join('')).join('')+'</svg>';
 
 function calc(nb){
   const r=R(),tg=S.pb*(1+S.pp/100),p=(tg/nb-1)*100;
@@ -171,26 +189,34 @@ function head(){
 }
 function base(pri,sec){return '<div class="base"><div class="slot">'+(sec||'')+'</div>'+pri+'</div>'}
 
+function ghostNum(x,intD,dec){const a=Math.abs(x).toFixed(dec),[ip,dp]=a.split('.');const pad=Math.max(0,intD-ip.length);return '<span class="gh">'+'0'.repeat(pad)+'</span>'+ip+(dp!=null?'.'+dp:'')}
+function ghostPct(x){const sgn=x>1e-9?'+':x<-1e-9?'−':'±';const a=Math.abs(x).toFixed(2),[ip,dp]=a.split('.');const pad=Math.max(0,2-ip.length);return sgn+'<span class="gh">'+'0'.repeat(pad)+'</span>'+ip+'.'+dp[0]+'<span class="dim2">'+dp[1]+'</span><small>%</small>'}
+function dial(center,r,zone,limit){
+  const s=r.s,W=s<=.02?.5:s<=.05?1.25:12.5,maj=s<=.02?.1:s<=.05?.5:5,X=v=>50+(v-center)/W*50;
+  let h='';const k0=Math.ceil((center-W)/s-1e-9),k1=Math.floor((center+W)/s+1e-9);
+  for(let k=k0;k<=k1;k++){const v=+(k*s).toFixed(2);if(Math.abs(v)>r.r+1e-9)continue;const isM=Math.abs(v/maj-Math.round(v/maj))<1e-6;
+    h+='<i class="tk'+(isM?' mj':'')+'" style="left:'+X(v)+'%;height:'+(isM?46:20)+'px"></i>';
+    if(isM)h+='<span class="lb" style="left:'+X(v)+'%">'+(v>1e-9?'+':v<-1e-9?'−':'')+Math.abs(v).toFixed(maj<1?1:0)+'</span>'}
+  if(limit){const e=X(limit);h+=limit>0?'<i class="end" style="left:'+e+'%;right:0"></i>':'<i class="end" style="left:0;width:'+e+'%"></i>'}
+  if(zone!=null)h+='<i class="zn" style="left:'+X(zone-s)+'%;width:'+(X(zone+s)-X(zone-s))+'%"></i>';
+  return '<div class="dial" aria-hidden="true">'+h+'<i class="nd"></i><i class="tri"></i></div>';
+}
 function go(){
   const c=calc(S.nb),r=c.r;
   if(!c.fits){
     let act='',lab='';
     for(const m of [2,.5]){const p2=(c.tg/(S.nb*m)-1)*100;if(Math.abs(p2)<=r.r){act='m'+m;lab=(m===2?t('x2'):t('half'))+f(S.nb*m,2);break}}
     if(!act){const j=RNG.findIndex((o,i)=>i>S.rg&&Math.abs(c.p)<=o.r);if(j>=0){act='r'+j;lab=t('use')+RNG[j].n}}
-    return '<div class="oor"><div class="lab">'+t('next')+' '+f(S.nb,2)+' BPM</div><div class="t">'+t('oor')+'</div><div class="d num">'+t('beyond')+r.n+t('needs')+sg(c.p)+'%'+(act?'':'<br>'+t('chk'))+'</div></div>'+
+    const lim=c.p>0?r.r:-r.r;
+    return '<div class="rs2"><div class="lab">'+t('range')+' '+r.n+'</div><div class="big num fit" data-max="res" style="color:var(--mu)">'+ghostPct(c.p)+'</div>'+dial(lim,r,null,lim)+
+      '<div class="rrow"><div><div class="lab">'+t('next')+'</div><div class="v num">'+ghostNum(S.nb,3,2)+'<small>BPM</small></div></div></div>'+
+      '<div class="state warn">'+t('oor')+'<small>'+t('beyond')+r.n+(act?'':' · '+t('chk'))+'</small></div></div>'+
       base(act?'<button class="pri num" data-a="fix" data-v="'+act+'">'+lab+'</button>':'<button class="pri" data-step="3">'+t('l3')+'</button>','');
   }
-  const W=Math.max(.2,r.s*5),lo=c.v-W,Y=v=>((v-lo)/(2*W))*100;
-  let tk='';for(let k=Math.ceil((lo-1e-9)/r.s);k*r.s<=c.v+W+1e-9;k++){const val=k*r.s,maj=Math.abs(Math.round(val*100))%100===0;tk+='<i class="tk" style="top:'+Y(val)+'%;width:'+(maj?24:12)+'px"></i>'}
   const mins=c.msm>0?25/c.msm:99,ok=mins>=4;
-  const msg='<div class="msg"><b>'+(ok?t('restT'):t('driftT'))+'</b>'+(ok?t('rest'):t('drift')+(mins>=1?f(mins,0)+' '+t('min'):Math.round(mins*60)+' '+t('sec')))+'</div>';
-  return '<div class="rs"><div class="lab">'+t('range')+' '+r.n+'</div><div class="big num fit" data-max="res" aria-label="'+sg(c.v)+'%">'+pctHTML(c.v)+'</div>'+
-    '<div class="rw"><div class="inf"><div class="cols"><div><div class="lab">'+t('next')+'</div><div class="v num">'+f(S.nb,2)+'<small>BPM</small></div></div><div><div class="lab">'+t('cdj')+'</div><div class="v num">'+f(Math.round(c.b*10)/10,1)+'</div></div></div>'+msg+'</div>'+
-    '<div class="lp" aria-hidden="true"><span class="sg" style="top:0">−</span><div class="tr"></div><div class="win">'+
-      '<div class="zn" style="top:'+Y(c.v-r.s)+'%;height:'+(Y(c.v+r.s)-Y(c.v-r.s))+'%"></div></div>'+
-      '<div style="position:absolute;left:0;right:0;top:24px;bottom:24px">'+tk+'<i class="nd" style="top:50%;left:44px"></i>'+
-      '<span class="zl num" style="top:'+Y(c.v-r.s)+'%">'+sg(c.v-r.s)+'</span><span class="zl num" style="top:'+Y(c.v+r.s)+'%">'+sg(c.v+r.s)+'</span></div>'+
-      '<span class="sg" style="bottom:0">+</span></div></div></div>'+
+  const st=ok?'<div class="state">'+t('restT')+'</div>':'<div class="state">'+t('driftT')+'<small>'+t('drift')+(mins>=1?f(mins,0)+' '+t('min'):Math.round(mins*60)+' '+t('sec'))+'</small></div>';
+  return '<div class="rs2"><div class="lab">'+t('range')+' '+r.n+'</div><div class="big num fit" data-max="res" aria-label="'+sg(c.v)+'%">'+ghostPct(c.v)+'</div>'+dial(c.v,r,c.v)+
+    '<div class="rrow"><div><div class="lab">'+t('next')+'</div><div class="v num">'+ghostNum(S.nb,3,2)+'<small>BPM</small></div></div><div class="c"><div class="lab">'+t('cdj')+'</div><div class="v num">'+f(Math.round(c.b*10)/10,1)+'</div></div></div>'+st+'</div>'+
     base('<button class="pri" data-a="mix">'+t('mixed')+'</button>','');
 }
 function kb(){
@@ -216,7 +242,7 @@ function squeeze(){const H=document.documentElement;H.classList.remove('c1','c2'
 function render(){
   if(S.ph==='go'&&(S.pb==null||S.nb==null))S.ph=S.pb==null?'kb_play':'kb_next';
   $('app').innerHTML=head()+(S.ph==='go'?go():kb());fit();squeeze();
-  $('dimv').style.opacity=S.dim;document.documentElement.lang=S.lang==='pt'?'pt-BR':'en';save();
+  $('dimv').style.opacity=S.dim;document.documentElement.classList.toggle('lt',S.th==='light');document.querySelector('meta[name=theme-color]').setAttribute('content',S.th==='light'?'#E6E6E3':'#0A0A0A');document.documentElement.lang=S.lang==='pt'?'pt-BR':'en';save();
 }
 function flash(){$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),150)}
 function commit(){
@@ -240,8 +266,9 @@ function menu(o,p){
   MP=p||'main';const L=S.lang;let h;
   if(MP==='how')h='<div class="top"><button class="x" data-a="mmain" aria-label="'+t('back')+'">‹</button><span class="tt">'+t('how')+'</span><span style="width:44px"></span></div><div class="txt"><ol>'+t('h').map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
   else if(MP==='cred')h='<div class="top"><button class="x" data-a="mmain" aria-label="'+t('back')+'">‹</button><span class="tt">'+t('cred')+'</span><span style="width:44px"></span></div><div class="txt"><p style="font-size:22px;color:var(--ink)">'+t('credT')+'</p><p>'+t('by')+' <b>João Kaarah</b><br><a href="mailto:joao@kaarah.com">joao@kaarah.com</a></p></div>';
-  else h='<div class="top"><span class="tt">'+LOGO('#F2F2F0')+'Magic Pitch</span><button class="x" data-a="close" aria-label="'+t('close')+'">✕</button></div>'+
+  else h='<div class="top"><span class="tt">'+LOGO('currentColor')+'Magic Pitch</span><button class="x" data-a="close" aria-label="'+t('close')+'">✕</button></div>'+
     '<div class="sc"><div class="lab">'+t('range')+'</div><div class="seg">'+RNG.map((o,i)=>'<button data-rg="'+i+'" aria-pressed="'+(i===S.rg)+'">'+o.n+'</button>').join('')+'</div></div>'+
+    '<div class="sc"><div class="lab">'+t('theme')+'</div><div class="seg"><button data-th="dark" aria-pressed="'+(S.th!=='light')+'">'+t('dark')+'</button><button data-th="light" aria-pressed="'+(S.th==='light')+'">'+t('light')+'</button></div></div>'+
     '<div class="sc"><div class="lab">'+t('dim')+'</div><div class="seg">'+[[0,'off'],[.5,'low'],[.8,'high']].map(([d,k])=>'<button data-dim="'+d+'" aria-pressed="'+(S.dim===d)+'">'+t(k)+'</button>').join('')+'</div></div>'+
     '<div class="sc"><div class="lab">'+t('lang')+'</div><div class="seg"><button data-lang="en" aria-pressed="'+(L==='en')+'">English</button><button data-lang="pt" aria-pressed="'+(L==='pt')+'">Português</button></div></div>'+
     '<div class="rows"><button data-a="mhow">'+t('how')+'<span>›</span></button><button data-a="chplay">'+t('newt')+'<span>›</span></button><button data-a="reset">'+t('reset')+'<span></span></button><button data-a="mcred">'+t('cred')+'<span>›</span></button></div>';
@@ -252,6 +279,7 @@ document.addEventListener('click',e=>{
   const a=b.dataset.a,k=b.dataset.k;
   if(k!=null){key(k);return}
   if(b.dataset.rg!=null){S.rg=+b.dataset.rg;S.pp=snap(S.pp,R());menu(true,MP);render();return}
+  if(b.dataset.th){S.th=b.dataset.th;menu(true,MP);render();return}
   if(b.dataset.dim!=null){S.dim=+b.dataset.dim;menu(true,MP);render();return}
   if(b.dataset.lang){S.lang=b.dataset.lang;menu(true,MP);render();return}
   if(b.dataset.step){const n=+b.dataset.step;if(n>1&&S.pb==null)return;KV='';UNDO=null;PREV=S.ph==='go'?'go':null;S.ph=['','kb_play','kb_pct','kb_next'][n];KN=S.pp<0;render();return}
