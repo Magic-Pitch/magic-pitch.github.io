@@ -274,7 +274,7 @@ function go(){
   const tile=(l,v,u)=>'<div class="rt"><div class="lab">'+l+'</div><div class="v num">'+v+(u?'<small>'+u+'</small>':'')+'</div></div>';
   const page=(stb,num,grey,dl,cdj,btn)=>'<div class="ent res"><div class="chiprow"><div class="lab rgl" style="margin-bottom:8px">'+t('range')+' '+r.n+(c.auto>=0?' · <b style="color:var(--red)">'+t('auto')+'</b>':'')+'</div>'+stb+'</div>'+
     '<div class="mid"><div class="n num fit ctr" data-max="ent"'+(grey?' style="color:var(--mu)"':'')+'>'+num+'</div><div class="sub num ctr"><span class="subl">'+t('npitch')+'</span></div></div></div>'+
-    '<div class="rpan"><div class="rt dl">'+dl+'</div>'+tile(t('next'),f(S.nb,1),'BPM')+tile(t('cdj'),cdj,'BPM')+'</div>'+base(btn,'');
+    '<div class="rpan"><div class="rt dl">'+dl+'</div>'+tile(t('cdj'),cdj,'BPM')+tile(t('next'),f(S.nb,1),'BPM')+'</div>'+base(btn,'');
   if(!c.fits){
     let act='',lab='';
     for(const m of [2,.5]){const p2=(c.tg/(S.nb*m)-1)*100;if(Math.abs(p2)<=r.r){act='m'+m;lab=(m===2?t('x2'):t('half'))+f(S.nb*m,1);break}}
