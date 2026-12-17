@@ -175,13 +175,13 @@ const $=id=>document.getElementById(id);
 const RNG=[{r:6,s:.02,n:'±6'},{r:10,s:.05,n:'±10'},{r:16,s:.05,n:'±16'},{r:100,s:.5,n:'Wide'}];
 const T={
 en:{t1:'BPM',t2:'Pitch',t3:'Next',l1:'Playing original BPM track',l2:'Pitch',l3:'Next original BPM track',kept:'Kept',ok:'OK',back:'Back',undo:'Undo',edit:'Edit',mixed:'Mixed',
- range:'Range',recent:'Recent',fits:'Fits',next:'Next',cdj:'CDJ',rest:'Nudge the jog once, then let go.',restT:'LOCKED',drift:'Nudge every ~',min:'min',sec:'s',driftT:'ALMOST',
+ range:'Range',recent:'Recent',fits:'Fits',hx:'Half · Double',next:'Next',cdj:'CDJ',rest:'Nudge the jog once, then let go.',restT:'LOCKED',drift:'Nudge every ~',min:'min',sec:'s',driftT:'ALMOST',
  oor:'Out of range',beyond:'Beyond ',needs:' · needs ',x2:'×2 → ',half:'½ → ',use:'Use ',chk:'Check the BPM, or try another range in the menu.',
  dim:'Dim',theme:'Theme',dark:'Dark',light:'Light',off:'Off',low:'Low',high:'High',lang:'Language',how:'How to use',newt:'New track playing',reset:'Start over',cred:'Credits',close:'Close',
  h:['Type the BPM of the track playing (from rekordbox) and tap OK.','Type its pitch as the CDJ shows it, digits only: 2-5-8 is +2.58%. ± changes the sign. OK.','Type the BPM of the next track. OK.','Press TEMPO on the CDJ until the range shown, then bring the fader to the big %. The red needle is the exact step; anywhere in the white zone works.','Mixed? Tap Mixed. The next track becomes the one playing: confirm its pitch and type the next BPM.','Tap the tabs at the top to go back to any step.'],
  credT:'Mix by feel. Match by math.',by:'Created by'},
 pt:{t1:'BPM',t2:'Pitch',t3:'Próxima',l1:'BPM original da música tocando',l2:'Pitch',l3:'BPM original da próxima',kept:'Mantido',ok:'OK',back:'Voltar',undo:'Desfazer',edit:'Editar',mixed:'Mixei',
- range:'Faixa',recent:'Recentes',fits:'Cabe em',next:'Próxima',cdj:'CDJ',rest:'Um toque no jog e solte.',restT:'TRAVADO',drift:'Toque a cada ~',min:'min',sec:'s',driftT:'QUASE',
+ range:'Faixa',recent:'Recentes',fits:'Cabe em',hx:'Metade · Dobro',next:'Próxima',cdj:'CDJ',rest:'Um toque no jog e solte.',restT:'TRAVADO',drift:'Toque a cada ~',min:'min',sec:'s',driftT:'QUASE',
  oor:'Fora da faixa',beyond:'Além de ',needs:' · precisa de ',x2:'×2 → ',half:'½ → ',use:'Usar ',chk:'Confira o BPM ou escolha outra faixa no menu.',
  dim:'Escurecer',theme:'Tema',dark:'Escuro',light:'Claro',off:'Não',low:'Pouco',high:'Muito',lang:'Idioma',how:'Como usar',newt:'Nova música tocando',reset:'Recomeçar',cred:'Créditos',close:'Fechar',
  h:['Digite o BPM da música tocando (do rekordbox) e toque em OK.','Digite o pitch como o CDJ mostra, só os dígitos: 2-5-8 é +2.58%. ± troca o sinal. OK.','Digite o BPM da próxima música. OK.','Aperte TEMPO no CDJ até a faixa indicada e leve o fader até a % grande. A agulha vermelha é o passo exato; qualquer ponto da zona branca serve.','Mixou? Toque em Mixei. A próxima vira a que está tocando: confirme o pitch dela e digite o próximo BPM.','Toque nas abas do topo para voltar a qualquer passo.'],
@@ -272,8 +272,9 @@ function kb(){
   if(S.ph==='kb_next'){const r=R().r,ok=S.pb!=null;let lo='—',hi='—';if(ok){const tg=S.pb*(1+snap(S.pp||0,R())/100);lo=f(tg/(1+r/100),1);hi=r<100?f(tg/(1-r/100),1):'∞'}
     const nv=parseVal();const inR=ok&&nv!=null?(Math.abs((S.pb*(1+snap(S.pp||0,R())/100)/nv-1)*100)<=r+1e-9):null;
     fitRow='<div class="lab rgl" style="margin-bottom:8px">'+t('fits')+' '+R().n+'</div><div class="fitbox num'+(inR===false?' out':inR?' in':'')+'"><i>'+R().n+'</i>'+lo+' <span>–</span> '+hi+' <em>BPM</em></div>'}
+  const hxRow='<div class="lab rgl" style="margin-bottom:8px">'+t('hx')+'</div><div class="seg rgc">'+[['0.5','½'],['2','×2']].map(o=>'<button data-hx="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
   const recRow='<div class="lab rgl" style="margin-bottom:8px">'+t('recent')+'</div><div class="seg rgc">'+rec.map(v=>{const sv=f(v,2).replace(/\.00$/,'');return '<button data-bpm="'+sv+'" aria-pressed="'+(KV===sv)+'">'+sv+'</button>'}).join('')+'</div>';
-  return '<div class="ent">'+'<div class="chiprow">'+(S.ph==='kb_next'?fitRow:chips)+'</div>'+
+  return '<div class="ent">'+'<div class="chiprow">'+(S.ph==='kb_next'?fitRow:isP?chips:hxRow)+'</div>'+
     '<div class="lab ctr">'+(isP?(kept?t('kept'):'&nbsp;'):t(lk))+'</div>'+
     '<div class="n num fit ctr'+(KV||kept?'':' ph')+'" data-max="ent">'+shown+(isP?'<small>%</small>':'')+'</div>'+
     '<div class="sub num ctr">'+(isP&&sub?sub:'&nbsp;')+'</div></div>'+
@@ -332,6 +333,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.th){S.th=b.dataset.th;menu(true,MP);render();return}
   if(b.dataset.dim!=null){S.dim=+b.dataset.dim;menu(true,MP);render();return}
   if(b.dataset.lang){S.lang=b.dataset.lang;menu(true,MP);render();return}
+  if(b.dataset.hx){const base=KV?parseFloat(KV):S.pb;if(base==null||isNaN(base))return;const nv=base*parseFloat(b.dataset.hx);if(nv<20||nv>400)return;KV=f(nv,2).replace(/\.?0+$/,'');render();return}
   if(b.dataset.bpm){KV=b.dataset.bpm;render();return}
   if(b.dataset.step){const n=+b.dataset.step;if(n>1&&S.pb==null)return;KV='';UNDO=null;PREV=S.ph==='go'?'go':null;S.ph=['','kb_play','kb_pct','kb_next'][n];KN=S.pp<0;render();return}
   if(a==='menu'){menu(true);return}
