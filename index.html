@@ -172,18 +172,16 @@ html.c1 .res .chiprow .stbox{height:44px;font-size:17px}@media (max-height:740px
 .rt .v{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1}.rt .v small{font-size:.4em;color:var(--mu);margin-left:4px;letter-spacing:0;font-weight:600}
 .rt.dl{grid-column:1/3;padding:0;justify-content:center;position:relative}.rt.dl .led,.rt.dl .dial{margin:0}
 .n .dim2{opacity:.8}
-.fdp{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.fdp .rt.dl{grid-column:1;grid-row:1/3;height:auto}
 .fd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.fs{position:relative;width:110px;height:calc(100% - 40px)}
-.ft{position:absolute;left:62px;width:10px;height:1px;background:var(--tk);margin-top:-.5px}.ft.mj{width:18px;background:var(--mu)}
-.fl{position:absolute;left:86px;transform:translateY(-50%);font-size:12px;color:var(--mu);font-weight:600}
-.fslot{position:absolute;left:24px;top:-4px;bottom:-4px;width:8px;border-radius:4px;background:#0a0a0a;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.fs{position:relative;width:calc(100% - 64px);height:70px}
+.fslot{position:absolute;left:-6px;right:-6px;top:22px;height:8px;border-radius:4px;background:#0a0a0a;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
 html.lt .fslot{background:#cfcfcb;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
-.fk{position:absolute;left:4px;width:48px;height:30px;margin-top:-15px;border-radius:4px;background:linear-gradient(#3a3a38,#262625);box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
-html.lt .fk{background:linear-gradient(#fafaf7,#dcdcd8);box-shadow:0 2px 5px rgba(0,0,0,.25),inset 0 1px 0 #fff}
-.fk b{display:block;width:100%;height:3px;background:#ff453a;box-shadow:0 0 6px 1px rgba(255,69,58,.8)}
+.ft{position:absolute;top:44px;width:1px;height:8px;background:var(--tk);margin-left:-.5px}.ft.mj{height:12px;background:var(--mu)}
+.fl{position:absolute;top:58px;transform:translateX(-50%);font-size:12px;color:var(--mu);font-weight:600;line-height:1}
+.fk{position:absolute;top:4px;width:30px;height:44px;margin-left:-15px;border-radius:4px;background:linear-gradient(90deg,#3a3a38,#262625);box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
+html.lt .fk{background:linear-gradient(90deg,#fafaf7,#dcdcd8);box-shadow:0 2px 5px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+.fk b{display:block;width:3px;height:100%;background:#ff453a;box-shadow:0 0 6px 1px rgba(255,69,58,.8)}
 .fd.out .fk b{animation:bl 1s steps(2,start) infinite}
-.ftag{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -265,9 +263,9 @@ function dial(center,r,zone,limit){
 function fader(v,r,out){
   const R=r.r,cl=Math.max(-R,Math.min(R,v)),pos=(cl+R)/(2*R)*100;
   const n=R<=6?12:R<=10?10:R<=16?16:20,step=2*R/n;let tk='';
-  for(let i=0;i<=n;i++){const y=i/n*100,val=-R+i*step,mj=i===0||i===n||i*2===n;tk+='<i class="ft'+(mj?' mj':'')+'" style="top:'+y+'%"></i>';
-    if(mj)tk+='<span class="fl num" style="top:'+y+'%">'+(Math.abs(val)<1e-9?'0':(val>0?'+':'−')+Math.round(Math.abs(val)))+'</span>'}
-  return '<div class="fd'+(out?' out':'')+'"><div class="fs">'+tk+'<div class="fslot"></div><div class="fk" style="top:'+pos+'%"><b></b></div></div></div>';
+  for(let i=0;i<=n;i++){const x=i/n*100,val=-R+i*step,mj=i===0||i===n||i*2===n;tk+='<i class="ft'+(mj?' mj':'')+'" style="left:'+x+'%"></i>';
+    if(mj)tk+='<span class="fl num" style="left:'+x+'%">'+(Math.abs(val)<1e-9?'0':(val>0?'+':'−')+Math.round(Math.abs(val)))+'</span>'}
+  return '<div class="fd'+(out?' out':'')+'"><div class="fs"><div class="fslot"></div>'+tk+'<div class="fk" style="left:'+pos+'%"><b></b></div></div></div>';
 }
 function go(){
   const c=calcA(S.nb),r=c.r,ledOK=S.th!=='light';
@@ -276,7 +274,7 @@ function go(){
   const tile=(l,v,u)=>'<div class="rt"><div class="lab">'+l+'</div><div class="v num">'+v+(u?'<small>'+u+'</small>':'')+'</div></div>';
   const page=(stb,num,grey,dl,cdj,btn)=>'<div class="ent res"><div class="chiprow"><div class="lab rgl" style="margin-bottom:8px">'+t('range')+' '+r.n+(c.auto>=0?' · <b style="color:var(--red)">'+t('auto')+'</b>':'')+'</div>'+stb+'</div>'+
     '<div class="mid"><div class="n num fit ctr" data-max="ent"'+(grey?' style="color:var(--mu)"':'')+'>'+num+'</div><div class="sub num ctr"><span class="subl">'+t('npitch')+'</span></div></div></div>'+
-    '<div class="rpan fdp"><div class="rt dl">'+dl+'</div>'+tile(t('next'),f(S.nb,1),'BPM')+tile(t('cdj'),cdj,'BPM')+'</div>'+base(btn,'');
+    '<div class="rpan"><div class="rt dl">'+dl+'</div>'+tile(t('next'),f(S.nb,1),'BPM')+tile(t('cdj'),cdj,'BPM')+'</div>'+base(btn,'');
   if(!c.fits){
     let act='',lab='';
     for(const m of [2,.5]){const p2=(c.tg/(S.nb*m)-1)*100;if(Math.abs(p2)<=r.r){act='m'+m;lab=(m===2?t('x2'):t('half'))+f(S.nb*m,1);break}}
