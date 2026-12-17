@@ -43,7 +43,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .tab.on{background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln)}.tab.on i{background:var(--red)}.tab.dn i,.tab.all i{background:var(--ln)}
 .tab[disabled]{cursor:default}
 .mn{width:44px;height:auto;margin-top:0;display:grid;place-items:center;color:var(--mu);flex:none;border-radius:var(--r)}
-.mn svg{width:22px;height:22px}
+.mn svg{width:22px;height:22px}.mn svg.logo{width:34px;height:26px}.mn{color:var(--ink)}
 
 /* entry steps */
 .ent{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;padding-bottom:0!important;overflow:hidden}.ent .mid{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}.chiprow .rgc,.chiprow .fitbox{margin-bottom:0!important}.chiprow{flex:none!important;height:73px;overflow:hidden;display:flex!important;flex-direction:column;justify-content:flex-end}.chiprow .seg button,.chiprow .fitbox{height:52px!important;box-sizing:border-box}html.c1 .chiprow,html.c2 .chiprow,html.c3 .chiprow{height:44px}html.c1 .chiprow .seg button,html.c1 .chiprow .fitbox{height:44px!important}@media (max-height:740px){.chiprow{height:44px}.chiprow .seg button,.chiprow .fitbox{height:44px!important}}.ent .n .gh{opacity:.3}
@@ -197,7 +197,7 @@ const R=()=>RNG[S.rg]||RNG[0];
 const snap=(v,r)=>+(Math.max(-r.r,Math.min(r.r,Math.round(v/r.s)*r.s))).toFixed(2);
 let KN=false,KV='',UNDO=null,PREV=null,MP='main';
 const DEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5" stroke-linecap="round"/></svg>';
-const DOTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+const DOTS='<svg class="logo" viewBox="11 21 79 60" aria-hidden="true"><rect x="55.4" y="24" width="3.2" height="54" rx="1.6" fill="var(--red)"/><circle cx="18" cy="40" r="4.6" fill="currentColor"/><circle cx="31" cy="40" r="4.6" fill="currentColor"/><circle cx="44" cy="40" r="4.6" fill="currentColor"/><circle cx="57" cy="40" r="4.6" fill="var(--red)"/><circle cx="70" cy="40" r="4.6" fill="currentColor"/><circle cx="83" cy="40" r="4.6" fill="currentColor"/><circle cx="18" cy="62" r="4.6" fill="currentColor"/><circle cx="31" cy="62" r="4.6" fill="currentColor"/><circle cx="44" cy="62" r="4.6" fill="currentColor"/><circle cx="57" cy="62" r="4.6" fill="var(--red)"/><circle cx="70" cy="62" r="4.6" fill="currentColor"/><circle cx="83" cy="62" r="4.6" fill="currentColor"/></svg>';
 const LOGO=c=>'<svg viewBox="10 20 80 62" aria-hidden="true"><rect x="55.4" y="24" width="3.2" height="54" rx="1.6" fill="'+c+'"/>'+[18,31,44,57,70,83].map(x=>[40,62].map(y=>'<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="'+(x===57?c:'currentColor')+'"/>').join('')).join('')+'</svg>';
 
 function calc(nb){
