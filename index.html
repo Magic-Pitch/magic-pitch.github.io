@@ -162,6 +162,16 @@ html:not(.lt) .tab.on i{background:#ff5a4f;box-shadow:0 0 6px 2px rgba(255,69,58
 .txt ol li{margin-bottom:14px}.txt ol li::marker{color:var(--mu)}
 .txt p{font-size:17px;line-height:1.5;color:var(--mu);margin:24px 0 0}.txt p b{color:var(--ink);font-weight:600}.txt a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.res .chiprow .stbox{box-sizing:border-box;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:var(--r);background:var(--key);font-size:20px;font-weight:700;letter-spacing:.04em}
+.stbox .ld{width:12px;height:12px;border-radius:50%;flex:none;background:#ff5a4f;box-shadow:0 0 6px 2px rgba(255,69,58,.9),0 0 18px 5px rgba(255,69,58,.4)}
+.stbox.dim .ld{opacity:.45}.stbox b{text-transform:uppercase;font-weight:700}.stbox.warn{color:var(--red)}.stbox.warn .ld{animation:bl 1s steps(2,start) infinite}
+.stbox em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mu);text-transform:uppercase;white-space:nowrap}
+html.c1 .res .chiprow .stbox{height:44px;font-size:17px}@media (max-height:740px){.res .chiprow .stbox{height:44px;font-size:17px}}
+.rpan{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.rt{border-radius:var(--r);background:var(--key);height:calc(var(--kh)*2 + 8px);box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.rt .v{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1}.rt .v small{font-size:.4em;color:var(--mu);margin-left:4px;letter-spacing:0;font-weight:600}
+.rt.dl{grid-column:1/3;padding:0;justify-content:center;position:relative}.rt.dl .led,.rt.dl .dial{margin:0}
+.n .dim2{opacity:.8}
 </style>
 </head>
 <body>
@@ -175,13 +185,13 @@ const $=id=>document.getElementById(id);
 const RNG=[{r:6,s:.02,n:'±6'},{r:10,s:.05,n:'±10'},{r:16,s:.05,n:'±16'},{r:100,s:.5,n:'Wide'}];
 const T={
 en:{t1:'BPM',t2:'Pitch',t3:'Next',l1:'Playing original BPM track',l2:'Pitch',l3:'Next original BPM track',kept:'Kept',ok:'OK',back:'Back',undo:'Undo',edit:'Edit',mixed:'Mixed',
- range:'Range',recent:'Recent',fits:'Fits',hx:'Half · Double',next:'Next',cdj:'CDJ',rest:'Nudge the jog once, then let go.',restT:'LOCKED',drift:'Nudge every ~',min:'min',sec:'s',driftT:'ALMOST',
+ range:'Range',recent:'Recent',fits:'Fits',hx:'Half · Double',next:'Next',cdj:'CDJ',npitch:'Next track pitch',rest:'Nudge the jog once, then let go.',restT:'LOCKED',drift:'Nudge every ~',min:'min',sec:'s',driftT:'ALMOST',
  oor:'Out of range',beyond:'Beyond ',needs:' · needs ',x2:'×2 → ',half:'½ → ',use:'Use ',chk:'Check the BPM, or try another range in the menu.',
  dim:'Dim',theme:'Theme',dark:'Dark',light:'Light',off:'Off',low:'Low',high:'High',lang:'Language',how:'How to use',newt:'New track playing',reset:'Start over',cred:'Credits',close:'Close',
  h:['Type the BPM of the track playing (from rekordbox) and tap OK.','Type its pitch as the CDJ shows it, digits only: 2-5-8 is +2.58%. ± changes the sign. OK.','Type the BPM of the next track. OK.','Press TEMPO on the CDJ until the range shown, then bring the fader to the big %. The red needle is the exact step; anywhere in the white zone works.','Mixed? Tap Mixed. The next track becomes the one playing: confirm its pitch and type the next BPM.','Tap the tabs at the top to go back to any step.'],
  credT:'Mix by feel. Match by math.',by:'Created by'},
 pt:{t1:'BPM',t2:'Pitch',t3:'Próxima',l1:'BPM original da música tocando',l2:'Pitch',l3:'BPM original da próxima',kept:'Mantido',ok:'OK',back:'Voltar',undo:'Desfazer',edit:'Editar',mixed:'Mixei',
- range:'Faixa',recent:'Recentes',fits:'Cabe em',hx:'Metade · Dobro',next:'Próxima',cdj:'CDJ',rest:'Um toque no jog e solte.',restT:'TRAVADO',drift:'Toque a cada ~',min:'min',sec:'s',driftT:'QUASE',
+ range:'Faixa',recent:'Recentes',fits:'Cabe em',hx:'Metade · Dobro',next:'Próxima',cdj:'CDJ',npitch:'Pitch da próxima',rest:'Um toque no jog e solte.',restT:'TRAVADO',drift:'Toque a cada ~',min:'min',sec:'s',driftT:'QUASE',
  oor:'Fora da faixa',beyond:'Além de ',needs:' · precisa de ',x2:'×2 → ',half:'½ → ',use:'Usar ',chk:'Confira o BPM ou escolha outra faixa no menu.',
  dim:'Escurecer',theme:'Tema',dark:'Escuro',light:'Claro',off:'Não',low:'Pouco',high:'Muito',lang:'Idioma',how:'Como usar',newt:'Nova música tocando',reset:'Recomeçar',cred:'Créditos',close:'Fechar',
  h:['Digite o BPM da música tocando (do rekordbox) e toque em OK.','Digite o pitch como o CDJ mostra, só os dígitos: 2-5-8 é +2.58%. ± troca o sinal. OK.','Digite o BPM da próxima música. OK.','Aperte TEMPO no CDJ até a faixa indicada e leve o fader até a % grande. A agulha vermelha é o passo exato; qualquer ponto da zona branca serve.','Mixou? Toque em Mixei. A próxima vira a que está tocando: confirme o pitch dela e digite o próximo BPM.','Toque nas abas do topo para voltar a qualquer passo.'],
@@ -240,22 +250,24 @@ function dial(center,r,zone,limit){
   return '<div class="dial" aria-hidden="true">'+h+'<i class="nd"></i><i class="tri"></i></div>';
 }
 function go(){
-  const c=calc(S.nb),r=c.r;
+  const c=calc(S.nb),r=c.r,ledOK=S.th!=='light';
+  const pct=x=>{const sgn=x>1e-9?'+':x<-1e-9?'−':'±';const a=Math.abs(x).toFixed(2);return '<span class="nv">'+sgn+a.slice(0,-1)+'<span class="dim2">'+a.slice(-1)+'</span><small>%</small></span>'};
+  const D=(cv,z,lim)=>ledOK?ledDial(cv,r,z,lim):dial(cv,r,z,lim);
+  const tile=(l,v,u)=>'<div class="rt"><div class="lab">'+l+'</div><div class="v num">'+v+(u?'<small>'+u+'</small>':'')+'</div></div>';
+  const page=(stb,num,grey,dl,cdj,btn)=>'<div class="ent res"><div class="chiprow"><div class="lab rgl" style="margin-bottom:8px">'+t('range')+' '+r.n+'</div>'+stb+'</div>'+
+    '<div class="mid"><div class="n num fit ctr" data-max="ent"'+(grey?' style="color:var(--mu)"':'')+'>'+num+'</div><div class="sub num ctr"><span class="subl">'+t('npitch')+'</span></div></div></div>'+
+    '<div class="rpan"><div class="rt dl">'+dl+'</div>'+tile(t('next'),f(S.nb,1),'BPM')+tile(t('cdj'),cdj,'BPM')+'</div>'+base(btn,'');
   if(!c.fits){
     let act='',lab='';
-    for(const m of [2,.5]){const p2=(c.tg/(S.nb*m)-1)*100;if(Math.abs(p2)<=r.r){act='m'+m;lab=(m===2?t('x2'):t('half'))+f(S.nb*m,2);break}}
+    for(const m of [2,.5]){const p2=(c.tg/(S.nb*m)-1)*100;if(Math.abs(p2)<=r.r){act='m'+m;lab=(m===2?t('x2'):t('half'))+f(S.nb*m,1);break}}
     if(!act){const j=RNG.findIndex((o,i)=>i>S.rg&&Math.abs(c.p)<=o.r);if(j>=0){act='r'+j;lab=t('use')+RNG[j].n}}
     const lim=c.p>0?r.r:-r.r;
-    return '<div class="rs2"><div class="lab">'+t('range')+' '+r.n+'</div><div class="big num fit" data-max="res" style="color:var(--mu)">'+ghostPct(c.p)+'</div>'+dial(lim,r,null,lim)+
-      '<div class="rrow"><div><div class="lab">'+t('next')+'</div><div class="v num">'+ghostNum(S.nb,3,1)+'<small>BPM</small></div></div></div>'+
-      '<div class="state warn"><i class="ld"></i>'+t('oor')+'<small>'+t('beyond')+r.n+(act?'':' · '+t('chk'))+'</small></div></div>'+
-      base(act?'<button class="pri num" data-a="fix" data-v="'+act+'">'+lab+'</button>':'<button class="pri" data-step="3">'+t('l3')+'</button>','');
+    const stb='<div class="stbox warn"><i class="ld"></i><b>'+t('oor')+'</b><em>'+t('beyond')+r.n+'</em></div>';
+    return page(stb,pct(c.p),true,D(lim,null,lim),'—',act?'<button class="pri num" data-a="fix" data-v="'+act+'">'+lab+'</button>':'<button class="pri" data-step="3">'+t('l3')+'</button>');
   }
   const mins=c.msm>0?25/c.msm:99,ok=mins>=4;
-  const st=ok?'<div class="state"><i class="ld"></i>'+t('restT')+'</div>':'<div class="state dim"><i class="ld"></i>'+t('driftT')+'<small>'+t('drift')+(mins>=1?f(mins,0)+' '+t('min'):Math.round(mins*60)+' '+t('sec'))+'</small></div>';
-  return '<div class="rs2"><div class="lab">'+t('range')+' '+r.n+'</div><div class="big num fit" data-max="res" aria-label="'+sg(c.v)+'%">'+ghostPct(c.v)+'</div>'+dial(c.v,r,c.v)+
-    '<div class="rrow"><div><div class="lab">'+t('next')+'</div><div class="v num">'+ghostNum(S.nb,3,1)+'<small>BPM</small></div></div><div class="c"><div class="lab">'+t('cdj')+'</div><div class="v num">'+f(Math.round(c.b*10)/10,1)+'</div></div></div>'+st+'</div>'+
-    base('<button class="pri" data-a="mix">'+t('mixed')+'</button>','');
+  const stb=ok?'<div class="stbox"><i class="ld"></i><b>'+t('restT')+'</b></div>':'<div class="stbox dim"><i class="ld"></i><b>'+t('driftT')+'</b><em>'+t('drift')+(mins>=1?f(mins,0)+' '+t('min'):Math.round(mins*60)+' '+t('sec'))+'</em></div>';
+  return page(stb,pct(c.v),false,D(c.v,c.v),f(Math.round(c.b*10)/10,1),'<button class="pri" data-a="mix">'+t('mixed')+'</button>');
 }
 function kb(){
   const isP=S.ph==='kb_pct',lk=S.ph==='kb_play'?'l1':isP?'l2':'l3';
