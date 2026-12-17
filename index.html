@@ -46,7 +46,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .mn svg{width:22px;height:22px}
 
 /* entry steps */
-.ent{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding-bottom:24px;overflow:hidden}
+.ent{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;padding-bottom:0!important;overflow:hidden}.ent .mid{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}.chiprow .rgc,.chiprow .fitbox{margin-bottom:0!important}.chiprow{flex:none!important;height:73px;overflow:hidden;display:flex!important;flex-direction:column;justify-content:flex-end}.chiprow .seg button,.chiprow .fitbox{height:52px!important;box-sizing:border-box}html.c1 .chiprow,html.c2 .chiprow,html.c3 .chiprow{height:44px}html.c1 .chiprow .seg button,html.c1 .chiprow .fitbox{height:44px!important}@media (max-height:740px){.chiprow{height:44px}.chiprow .seg button,.chiprow .fitbox{height:44px!important}}.ent .n .gh{opacity:.3}
 html.c1 .rgl{display:none}html.c1 .rgc{margin-bottom:10px}html.c1 .rgc button,html.c1 .fitbox{height:40px;font-size:17px}html.c1 .fitbox{margin-bottom:10px}html.c1 .ent{padding-bottom:14px}html.c1 .ent .sub{margin-top:4px}
 html.c2{--ent:72px;--kh:54px}html.c2 .ent .lab{margin-bottom:4px}
 html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}html.c3 .tab b{font-size:17px}html.c3 .tab{gap:8px}html.c3 .base{padding-top:8px}
@@ -259,11 +259,12 @@ function go(){
 }
 function kb(){
   const isP=S.ph==='kb_pct',lk=S.ph==='kb_play'?'l1':isP?'l2':'l3';
-  const cur=isP?sg((KN!==(S.pp<0))?-S.pp:S.pp):(S.ph==='kb_next'?(S.nb!=null?f(S.nb,2):'000'):(S.pb!=null?f(S.pb,2):'000'));
+  const cur=isP?sg((KN!==(S.pp<0))?-S.pp:S.pp):(S.ph==='kb_next'?(S.nb!=null?f(S.nb,2):'000.00'):(S.pb!=null?f(S.pb,2):'000.00'));
   const v=parseVal(),kept=isP&&UNDO&&!KV;
   let sub='';
   if(isP&&S.pb!=null){const pv=v==null?((KN!==(S.pp<0))?-S.pp:S.pp):v;if(Math.abs(pv)>R().r+1e-9)sub=t('beyond')+R().n;else sub='= '+f(S.pb*(1+snap(pv,R())/100),2)+' BPM'+(v!=null&&Math.abs(snap(v,R())-v)>1e-9?' · '+sg(snap(v,R()))+'%':'')}
-  const shown=KV?(isP?sg(v):KV):cur;
+  const gh=k=>{if(!k.includes('.'))return k+'<span class="gh">.00</span>';const d=k.split('.')[1];return k+(d.length<2?'<span class="gh">'+'0'.repeat(2-d.length)+'</span>':'')};
+  const shown=KV?(isP?sg(v):gh(KV)):cur;
   const keys=['1','2','3','4','5','6','7','8','9',isP?'±':'.','0','del'];
   const secB=isP&&UNDO?'<button class="sec" data-a="back">↺ '+t('undo')+'</button>':'';
   const chips='<div class="lab rgl" style="margin-bottom:8px">'+t('range')+'</div><div class="seg rgc">'+RNG.map((o,i)=>'<button data-rg="'+i+'" aria-pressed="'+(i===S.rg)+'"'+'>'+o.n+'</button>').join('')+'</div>';
@@ -276,9 +277,8 @@ function kb(){
   const hxRow='<div class="lab rgl" style="margin-bottom:8px">'+t('hx')+'</div><div class="seg rgc">'+[['0.5','½'],['2','×2']].map(o=>{const m=+o[0],act=hon&&HX.m===m,base=hon?HX.b:hcur,dis=!act&&(base==null||base*m<40||base*m>250);return '<button data-hx="'+o[0]+'" aria-pressed="'+act+'"'+(dis?' disabled':'')+'>'+o[1]+'</button>'}).join('')+'</div>';
   const recRow='<div class="lab rgl" style="margin-bottom:8px">'+t('recent')+'</div><div class="seg rgc">'+rec.map(v=>{const sv=f(v,2).replace(/\.00$/,'');return '<button data-bpm="'+sv+'" aria-pressed="'+(KV===sv)+'">'+sv+'</button>'}).join('')+'</div>';
   return '<div class="ent">'+'<div class="chiprow">'+(S.ph==='kb_next'?fitRow:isP?chips:hxRow)+'</div>'+
-    '<div class="lab ctr">'+(kept?t('kept'):'&nbsp;')+'</div>'+
-    '<div class="n num fit ctr'+(KV||kept?'':' ph')+'" data-max="ent"><span class="nv">'+shown+(isP?'<small>%</small>':'')+'</span></div>'+
-    '<div class="sub num ctr">'+(isP?(sub||'&nbsp;'):'<span class="subl">'+t(lk)+'</span>')+'</div></div>'+
+    '<div class="mid"><div class="n num fit ctr'+(KV||kept?'':' ph')+'" data-max="ent"><span class="nv">'+shown+(isP?'<small>%</small>':'')+'</span></div>'+
+    '<div class="sub num ctr">'+(isP?((kept?'<span class="subl">'+t('kept')+'</span> · ':'')+(sub||'&nbsp;')):'<span class="subl">'+t(lk)+'</span>')+'</div></div></div>'+
     '<div class="ks">'+keys.map(k=>'<button class="num" data-k="'+k+'"'+(k==='del'?' aria-label="Delete">'+DEL:'>'+k)+'</button>').join('')+'</div>'+
     base('<button class="pri" data-a="ok"'+(valid()?'':' disabled')+'>'+t('ok')+'</button>',secB);
 }
