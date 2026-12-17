@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Magic Pitch</title>
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -101,8 +101,8 @@ html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}h
 .state small{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--mu);margin-top:4px;text-transform:uppercase}
 
 /* LED panel (dark theme) */
-html:not(.lt){--bg:#111110}
-html:not(.lt) body{background-color:#111110;background-image:radial-gradient(rgba(255,255,255,.028) .6px,transparent .9px);background-size:3px 3px}
+html:not(.lt){--bg:#000}
+html:not(.lt) body{background:#000}
 .led{position:relative;height:96px;flex:none;margin:28px -20px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .led i{position:absolute;top:34px;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#2c2c2a}
 .led i.mj{width:8px;height:8px;margin:-4px 0 0 -4px;background:#3c3c39}
@@ -326,7 +326,7 @@ let SQ={h:0,l:0},HX={b:null,m:1};
 function render(){
   if(S.ph==='go'&&(S.pb==null||S.nb==null))S.ph=S.pb==null?'kb_play':'kb_next';
   $('app').innerHTML=head()+(S.ph==='go'?go():kb());fit();squeeze();mpw();
-  $('dimv').style.opacity=S.dim;document.documentElement.classList.toggle('lt',S.th==='light');document.querySelector('meta[name=theme-color]').setAttribute('content',S.th==='light'?'#E6E6E3':'#0A0A0A');document.documentElement.lang=S.lang==='pt'?'pt-BR':'en';save();
+  $('dimv').style.opacity=S.dim;document.documentElement.classList.toggle('lt',S.th==='light');document.querySelector('meta[name=theme-color]').setAttribute('content',S.th==='light'?'#E6E6E3':'#000000');document.documentElement.lang=S.lang==='pt'?'pt-BR':'en';save();
 }
 function flash(){$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),150)}
 function addRec(v){if(v==null)return;let r=(S.rec||[]).filter(x=>Math.abs(x-v)>1e-9);r.unshift(v);S.rec=r.slice(0,4)}
