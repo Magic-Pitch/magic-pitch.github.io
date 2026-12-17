@@ -54,8 +54,8 @@ html.c3{--ent:60px;--kh:48px}html.c3 .hd{height:78px}html.c3 .tabs{height:66px}h
 .ent .lab b{color:var(--ink);font-weight:600}
 .ent>*{flex-shrink:0}.ctr{text-align:center;justify-content:center}.chiprow{display:flow-root}.ghostrow{visibility:hidden;pointer-events:none}.ent .lab.ctr{display:block}.nrow{display:flex;align-items:flex-end;gap:12px}.nrow .n{flex:1;min-width:0}.nrow .side{flex:none;text-align:right;font-size:15px;color:var(--mu);padding-bottom:10px;line-height:1.3}.nrow .side .lab{display:block}.ent .n{font-size:var(--ent);font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap;overflow:hidden}
 .ent .n.ph{opacity:.4}
-.ent .n small{font-size:.38em;margin-left:4px;opacity:.55;letter-spacing:0}
-.rgc,.fitbox{margin-bottom:32px}.fitbox{box-sizing:border-box;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:600;color:var(--ink);border:1px solid var(--ln);border-radius:var(--r);background:var(--key)}.fitbox i{display:none;font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--mu);font-weight:500;margin-right:4px}html.c1 .fitbox i{display:inline}.fitbox span{color:var(--mu);font-weight:400}.fitbox em{font-style:normal;font-size:13px;letter-spacing:.08em;color:var(--mu);font-weight:500}.fitbox.in{border-color:color-mix(in srgb,var(--red) 45%,var(--ln))}.fitbox.out{color:var(--mu);text-decoration:line-through}.rgc button{height:52px;font-size:20px}
+.ent .n small{font-size:.38em;margin-left:4px;opacity:.55;letter-spacing:0;position:absolute;left:100%;bottom:.12em}.ent .n .nv{position:relative}.subl{text-transform:uppercase;letter-spacing:.06em;font-size:.82em}
+.rgc,.fitbox{margin-bottom:32px}.seg button:disabled{opacity:.3}.fitbox{box-sizing:border-box;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:600;color:var(--ink);border:1px solid var(--ln);border-radius:var(--r);background:var(--key)}.fitbox i{display:none;font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--mu);font-weight:500;margin-right:4px}html.c1 .fitbox i{display:inline}.fitbox span{color:var(--mu);font-weight:400}.fitbox em{font-style:normal;font-size:13px;letter-spacing:.08em;color:var(--mu);font-weight:500}.fitbox.in{border-color:color-mix(in srgb,var(--red) 45%,var(--ln))}.fitbox.out{color:var(--mu);text-decoration:line-through}.rgc button{height:52px;font-size:20px}
 @media (max-height:740px){:root{--kh:52px}.rgl{display:none!important}.rgc{margin-bottom:8px}.rgc button,.fitbox{height:36px;font-size:16px}.fitbox i{display:inline!important}.fitbox{margin-bottom:8px}.ent .lab{margin-bottom:4px}.ent{padding-bottom:12px}.ent .sub{margin-top:4px}.base{padding-top:8px}}
 .ent .sub{font-size:17px;color:var(--mu);margin-top:8px;min-height:22px}
 .ks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
@@ -272,12 +272,13 @@ function kb(){
   if(S.ph==='kb_next'){const r=R().r,ok=S.pb!=null;let lo='—',hi='—';if(ok){const tg=S.pb*(1+snap(S.pp||0,R())/100);lo=f(tg/(1+r/100),1);hi=r<100?f(tg/(1-r/100),1):'∞'}
     const nv=parseVal();const inR=ok&&nv!=null?(Math.abs((S.pb*(1+snap(S.pp||0,R())/100)/nv-1)*100)<=r+1e-9):null;
     fitRow='<div class="lab rgl" style="margin-bottom:8px">'+t('fits')+' '+R().n+'</div><div class="fitbox num'+(inR===false?' out':inR?' in':'')+'"><i>'+R().n+'</i>'+lo+' <span>–</span> '+hi+' <em>BPM</em></div>'}
-  const hxRow='<div class="lab rgl" style="margin-bottom:8px">'+t('hx')+'</div><div class="seg rgc">'+[['0.5','½'],['2','×2']].map(o=>'<button data-hx="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+  const hcur=KV?parseFloat(KV):S.pb,hon=HX.b!=null&&hcur!=null&&Math.abs(HX.b*HX.m-hcur)<1e-6;
+  const hxRow='<div class="lab rgl" style="margin-bottom:8px">'+t('hx')+'</div><div class="seg rgc">'+[['0.5','½'],['2','×2']].map(o=>{const m=+o[0],act=hon&&HX.m===m,base=hon?HX.b:hcur,dis=!act&&(base==null||base*m<40||base*m>250);return '<button data-hx="'+o[0]+'" aria-pressed="'+act+'"'+(dis?' disabled':'')+'>'+o[1]+'</button>'}).join('')+'</div>';
   const recRow='<div class="lab rgl" style="margin-bottom:8px">'+t('recent')+'</div><div class="seg rgc">'+rec.map(v=>{const sv=f(v,2).replace(/\.00$/,'');return '<button data-bpm="'+sv+'" aria-pressed="'+(KV===sv)+'">'+sv+'</button>'}).join('')+'</div>';
   return '<div class="ent">'+'<div class="chiprow">'+(S.ph==='kb_next'?fitRow:isP?chips:hxRow)+'</div>'+
-    '<div class="lab ctr">'+(isP?(kept?t('kept'):'&nbsp;'):t(lk))+'</div>'+
-    '<div class="n num fit ctr'+(KV||kept?'':' ph')+'" data-max="ent">'+shown+(isP?'<small>%</small>':'')+'</div>'+
-    '<div class="sub num ctr">'+(isP&&sub?sub:'&nbsp;')+'</div></div>'+
+    '<div class="lab ctr">'+(kept?t('kept'):'&nbsp;')+'</div>'+
+    '<div class="n num fit ctr'+(KV||kept?'':' ph')+'" data-max="ent"><span class="nv">'+shown+(isP?'<small>%</small>':'')+'</span></div>'+
+    '<div class="sub num ctr">'+(isP?(sub||'&nbsp;'):'<span class="subl">'+t(lk)+'</span>')+'</div></div>'+
     '<div class="ks">'+keys.map(k=>'<button class="num" data-k="'+k+'"'+(k==='del'?' aria-label="Delete">'+DEL:'>'+k)+'</button>').join('')+'</div>'+
     base('<button class="pri" data-a="ok"'+(valid()?'':' disabled')+'>'+t('ok')+'</button>',secB);
 }
@@ -288,7 +289,7 @@ function squeeze(){const H=document.documentElement;H.classList.remove('c1','c2'
   const need=()=>{let h=0;for(const c of e.children)h+=c.getBoundingClientRect().height+parseFloat(getComputedStyle(c).marginTop)+parseFloat(getComputedStyle(c).marginBottom);return h+parseFloat(getComputedStyle(e).paddingBottom)>e.clientHeight+1};
   let l=0;for(const c of ['c1','c2','c3']){if(!need())break;H.classList.add(c);fit();l++}
   if(SQ.h!==innerHeight){SQ.h=innerHeight;SQ.l=0}if(l<SQ.l){for(let i=l;i<SQ.l;i++)H.classList.add('c'+(i+1));fit()}SQ.l=Math.max(SQ.l,l)}
-let SQ={h:0,l:0};
+let SQ={h:0,l:0},HX={b:null,m:1};
 function render(){
   if(S.ph==='go'&&(S.pb==null||S.nb==null))S.ph=S.pb==null?'kb_play':'kb_next';
   $('app').innerHTML=head()+(S.ph==='go'?go():kb());fit();squeeze();
@@ -333,7 +334,9 @@ document.addEventListener('click',e=>{
   if(b.dataset.th){S.th=b.dataset.th;menu(true,MP);render();return}
   if(b.dataset.dim!=null){S.dim=+b.dataset.dim;menu(true,MP);render();return}
   if(b.dataset.lang){S.lang=b.dataset.lang;menu(true,MP);render();return}
-  if(b.dataset.hx){const base=KV?parseFloat(KV):S.pb;if(base==null||isNaN(base))return;const nv=base*parseFloat(b.dataset.hx);if(nv<20||nv>400)return;KV=f(nv,2).replace(/\.?0+$/,'');render();return}
+  if(b.dataset.hx){const m=parseFloat(b.dataset.hx);const cur=KV?parseFloat(KV):S.pb;if(cur==null||isNaN(cur))return;
+    if(!(HX.b!=null&&Math.abs(HX.b*HX.m-cur)<1e-6)){HX.b=cur;HX.m=1}
+    HX.m=(HX.m===m)?1:m;const nv=HX.b*HX.m;KV=f(nv,2).replace(/\.?0+$/,'');render();return}
   if(b.dataset.bpm){KV=b.dataset.bpm;render();return}
   if(b.dataset.step){const n=+b.dataset.step;if(n>1&&S.pb==null)return;KV='';UNDO=null;PREV=S.ph==='go'?'go':null;S.ph=['','kb_play','kb_pct','kb_next'][n];KN=S.pp<0;render();return}
   if(a==='menu'){menu(true);return}
