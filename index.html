@@ -268,6 +268,10 @@ html.lt .fk{background:repeating-linear-gradient(180deg,rgba(0,0,0,.06) 0 1px,tr
 @media (max-width:380px){.ofi{display:inline}.res .stbox em{font-size:10.5px}}
 .res .stbox em{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;white-space:normal!important;line-height:1.15!important}
 @media (max-width:380px){.res .stbox em{font-size:13.5px!important}}
+/* haptics: transparent switch label over the app, so a real tap ticks on iPhone */
+#hp{position:fixed;inset:0;z-index:35;touch-action:manipulation;-webkit-touch-callout:none;display:none}#hp.on{display:block}
+#hps{position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:-1}
+.ks button.pr,.tab.pr{transform:scale(.97)}.base .pri.pr{transform:scale(.93)}
 /* review 2026-12-20 */
 html:not(.lt) .stbox:not(.dim):not(.warn) .ld{background:#D0503F;box-shadow:0 0 6px 2px rgba(208,80,63,.9),0 0 20px 6px rgba(208,80,63,.45)}
 @keyframes mpPulse{0%,100%{opacity:.35}50%{opacity:1}}
@@ -278,6 +282,7 @@ html:not(.lt) .stbox:not(.dim):not(.warn) .ld{background:#D0503F;box-shadow:0 0 
 </head>
 <body>
 <div class="app" id="app"></div><div id="toast" role="status"><span id="toastm"></span><button data-a="undoall" type="button"></button></div><div class="srl" id="live" role="status" aria-live="polite"></div>
+<label id="hp" for="hps" aria-hidden="true"></label><input type="checkbox" switch id="hps" tabindex="-1" aria-hidden="true">
 <div class="flash" id="flash"></div>
 <div class="dimv" id="dimv"></div>
 <div class="mu" id="mu" role="dialog" aria-label="Menu"><div class="in" id="muin"></div></div>
@@ -300,6 +305,10 @@ pt:{t1:'BPM',t2:'Pitch',t3:'Próxima',l1:'Tocando · BPM original',chkT:'CONFIRA
  credT:'Mix by feel. Match by math.',by:'Criado por'}};
 let S={pb:null,pp:0,rg:0,nb:null,lang:/^pt/i.test(navigator.language||'')?'pt':'en',dim:0,ph:'kb_play'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('magicpitch4')||'{}'))}catch(e){}
+const IDLE=30*60000,touch=()=>{try{localStorage.setItem('magicpitch4t',Date.now())}catch(e){}};
+const stale=()=>{try{const a=Date.now()-(+localStorage.getItem('magicpitch4t')||0);return a>IDLE||a<0}catch(e){return false}};
+const zero=()=>{S.pb=null;S.nb=null;S.pp=0;S.ph='kb_play'};
+if(stale())zero();touch();
 if(![0,.5,.8].includes(S.dim))S.dim=0;
 const save=()=>{try{localStorage.setItem('magicpitch4',JSON.stringify(S))}catch(e){}};
 const t=k=>T[S.lang][k];
@@ -490,11 +499,17 @@ document.addEventListener('click',e=>{
   if(a==='mix'){const c=calcA(S.nb);if(!c.fits)return;if(c.auto>=0)S.rg=c.auto;UNDO=JSON.stringify(S);S.pb=S.nb;S.pp=c.v;S.nb=null;KV='';KN=S.pp<0;S.ph='kb_next';flash();render();return}
 });
 document.addEventListener('touchstart',()=>{},{passive:true});
+{const hp=$('hp'),at=e=>{for(const x of document.elementsFromPoint(e.clientX,e.clientY)){const b=x.closest('#app button');if(b)return b.disabled?null:b}return null};let pr=null;const up=()=>{if(pr)pr.classList.remove('pr');pr=null};
+if('switch' in HTMLInputElement.prototype&&matchMedia('(pointer:coarse)').matches){hp.classList.add('on');
+  hp.addEventListener('pointerdown',e=>{up();pr=at(e);if(pr)pr.classList.add('pr')});['pointerup','pointercancel'].forEach(n=>addEventListener(n,up));
+  hp.addEventListener('click',e=>{const b=at(e);if(!b){e.preventDefault();return}b.click()})}
+else if(navigator.vibrate)document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)try{navigator.vibrate(10)}catch(x){}},true)}
 document.addEventListener('keydown',e=>{if($('mu').classList.contains('on')){if(e.key==='Escape')menu(false);return}if(S.ph==='go')return;
   if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='.'||e.key===',')key('.');else if(e.key==='Backspace')key('del');else if(e.key==='-')key('±');else if(e.key==='Enter')commit()});
 let VH=0;function vhs(){const d=document.documentElement,v=visualViewport,h=Math.floor(Math.min(innerHeight,d.clientHeight||1e9,v?v.height*v.scale+1:1e9));if(!h||h===VH)return false;VH=h;d.style.setProperty('--vh',h+'px');d.classList.toggle('gap',(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&innerHeight>innerWidth&&screen.height-h>=34&&screen.height-h<100);return true}const relay=()=>{if(vhs())render()};['resize','orientationchange','pageshow'].forEach(e=>addEventListener(e,relay));if(window.visualViewport)visualViewport.addEventListener('resize',relay);[300,1200].forEach(t=>setTimeout(relay,t));vhs();
 let WL=null;const wake=async()=>{try{if('wakeLock' in navigator)WL=await navigator.wakeLock.request('screen')}catch(e){}};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});wake();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(stale()){zero();KV='';KN=false;UNDO=null;PREV=null;RST=null;$('toast').classList.remove('on');menu(false);render()}touch();wake()}else touch()});wake();
+['click','keydown'].forEach(e=>document.addEventListener(e,touch,true));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 try{if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 render();
